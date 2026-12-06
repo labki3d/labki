@@ -8,7 +8,8 @@
 <meta name="description" content="Decoración de Navidad, regalos personalizados, joyeros y llaveros impresos en 3D, diseñadas y terminadas a mano por Labki, laboratorio creativo.">
 <meta property="og:title" content="Tienda Labki · Ideas que se pueden tocar">
 <meta property="og:description" content="Llaveros con tu nombre, llaveros QR y encargos a medida impresos en 3D.">
-<meta property="og:image" content="https://labki3d.github.io/labki/assets/labki-icono-512.png">
+<meta property="og:image" content="https://labki3d.com/assets/labki-icono-512.png">
+<meta property="og:url" content="https://labki3d.com/tienda/">
 <link rel="icon" type="image/svg+xml" href="../assets/labki-isotipo.svg">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,18 +42,19 @@
 
 <main>
 
-  <section class="portada">
+  <section class="portada portada-indigo">
     <div class="contenedor portada-fila">
       <div class="portada-texto">
-        <p class="etiqueta">Laboratorio creativo de impresión 3D</p>
+        <p class="etiqueta etiqueta-clara">Laboratorio creativo de impresión 3D</p>
         <h1>Ideas que se pueden tocar</h1>
         <p class="entradilla">Decoración de Navidad, regalos con nombre, joyeros y llaveros. Diseñadas por nosotros, impresas capa a capa y terminadas a mano.</p>
         <div class="acciones">
-          <a class="boton boton-principal" href="#catalogo">Ver el catálogo</a>
-          <a class="boton boton-secundario" href="#a-medida">Pedir algo a medida</a>
+          <a class="boton boton-mantequilla" href="#catalogo">Ver el catálogo</a>
+          <a class="boton boton-claro" href="#a-medida">Pedir un presupuesto</a>
         </div>
         <ul class="ventajas">
           <li><span class="chispa-mini" aria-hidden="true"></span>Personalizado para ti</li>
+          <li><span class="chispa-mini" aria-hidden="true"></span>Piezas a medida y recambios</li>
           <li><span class="chispa-mini" aria-hidden="true"></span>Hecho a mano, pieza a pieza</li>
           <li><span class="chispa-mini" aria-hidden="true"></span>Pago fácil con Bizum</li>
         </ul>
@@ -84,7 +86,6 @@
       </g>
       <text class="arroba" x="250" y="336">@labki_3d</text>
     </svg>
-        <img class="kifu" src="../assets/kifu-saludando.webp" alt="Kifu, la mascota de Labki, saludando" width="560" height="600">
       </div>
     </div>
     <div class="capas-borde" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -96,25 +97,64 @@
         <h2 id="titulo-catalogo">Catálogo</h2>
         <div class="filtros" role="tablist" aria-label="Filtrar por categoría" id="filtros"></div>
       </div>
+      <div class="buscador">
+        <label class="sr" for="buscar">Buscar en el catálogo</label>
+        <input id="buscar" type="search" placeholder="Buscar: belén, llavero, nombre…" autocomplete="off">
+        <label class="sr" for="ordenar">Ordenar</label>
+        <select id="ordenar">
+          <option value="destacados">Destacados</option>
+          <option value="precio-asc">Precio: de menor a mayor</option>
+          <option value="precio-desc">Precio: de mayor a menor</option>
+          <option value="nombre">Nombre (A–Z)</option>
+        </select>
+      </div>
+      <p class="sin-resultados" id="sin-resultados" hidden>No hay productos con esa búsqueda. ¿Lo buscas a medida? <a href="#a-medida">Pídenos un presupuesto</a>.</p>
       <div class="rejilla" id="rejilla"></div>
     </div>
   </section>
 
   <section class="seccion seccion-indigo" id="a-medida" aria-labelledby="titulo-medida">
     <div class="contenedor medida-fila">
-      <div>
+      <div class="medida-texto">
         <p class="etiqueta etiqueta-clara">Encargos a medida</p>
         <h2 id="titulo-medida">¿Tienes una idea? La imprimimos.</h2>
-        <p class="texto-claro">Un regalo para un evento, la pieza que se rompió, una figura, un detalle para tu negocio… Cuéntanos qué tienes en la cabeza y te decimos cómo hacerlo y cuánto cuesta, sin compromiso.</p>
-        <div class="acciones">
-          <a class="boton boton-mantequilla" id="boton-encargo" href="https://ig.me/m/labki_3d" target="_blank" rel="noopener noreferrer">Contar mi idea</a>
-        </div>
+        <p class="texto-claro">Una pieza que se ha roto, un regalo para un evento, una figura, un soporte, algo para tu negocio… Cuéntanoslo y te respondemos con el diseño y el precio, sin compromiso.</p>
+        <ol class="pasos-medida">
+          <li><strong>Rellenas el formulario</strong><span>Cuanto más detalle, mejor: medidas, colores, para qué es.</span></li>
+          <li><strong>Te enviamos diseño y precio</strong><span>Lo ajustamos hasta que te guste.</span></li>
+          <li><strong>Lo imprimimos y te lo enviamos</strong><span>Capa a capa, revisado a mano.</span></li>
+        </ol>
       </div>
-      <ol class="pasos-medida">
-        <li><strong>Nos cuentas tu idea</strong><span>Con una foto, un dibujo o unas medidas.</span></li>
-        <li><strong>Te enviamos el diseño y el precio</strong><span>Lo ajustamos hasta que te guste.</span></li>
-        <li><strong>Lo imprimimos y te lo enviamos</strong><span>Capa a capa, revisado a mano.</span></li>
-      </ol>
+      <form class="presupuesto" id="f-presupuesto" novalidate>
+        <h3>Pide tu presupuesto</h3>
+        <div class="campo"><label for="pr-tipo">¿Qué necesitas?</label>
+          <select id="pr-tipo">
+            <option>Regalo personalizado</option>
+            <option>Pieza de recambio o reparación</option>
+            <option>Figura o decoración</option>
+            <option>Soporte, organizador o pieza útil</option>
+            <option>Para mi negocio o evento (varias unidades)</option>
+            <option>Otra cosa</option>
+          </select></div>
+        <div class="campo"><label for="pr-desc">Descríbelo</label>
+          <textarea id="pr-desc" rows="4" maxlength="1200" placeholder="Ej.: una tapa para el mando del aire, se rompió la pestaña. Te mando foto por mensaje."></textarea></div>
+        <div class="dos-campos">
+          <div class="campo"><label for="pr-medidas">Medidas aproximadas</label><input id="pr-medidas" placeholder="Ej.: 8 × 4 × 2 cm"></div>
+          <div class="campo"><label for="pr-cantidad">Cantidad</label><input id="pr-cantidad" type="number" min="1" max="500" value="1" inputmode="numeric"></div>
+        </div>
+        <div class="dos-campos">
+          <div class="campo"><label for="pr-colores">Colores</label><input id="pr-colores" placeholder="Ej.: azul y blanco, o «me da igual»"></div>
+          <div class="campo"><label for="pr-fecha">¿Para cuándo?</label><input id="pr-fecha" type="date"></div>
+        </div>
+        <div class="campo"><label for="pr-enlace">Enlace a un modelo o foto de referencia (opcional)</label><input id="pr-enlace" type="url" placeholder="Printables, Thingiverse, MakerWorld, Pinterest…"></div>
+        <div class="dos-campos">
+          <div class="campo"><label for="pr-nombre">Tu nombre</label><input id="pr-nombre" autocomplete="name"></div>
+          <div class="campo"><label for="pr-contacto">Teléfono o Instagram</label><input id="pr-contacto" autocomplete="tel"></div>
+        </div>
+        <p class="aviso" id="pr-error" role="alert"></p>
+        <button class="boton boton-mantequilla ancho" type="submit">Preparar mi solicitud</button>
+        <p class="nota-clara">Las fotos se envían mejor por mensaje: al enviar la solicitud se abre el chat.</p>
+      </form>
     </div>
   </section>
 
@@ -150,6 +190,14 @@
         <p id="faq-plazo">Depende de la cantidad y de lo personalizado que sea. Te damos una fecha al confirmar.</p>
       </details>
       <details>
+        <summary>¿Puedo devolver un producto?</summary>
+        <p>Los productos del catálogo sin personalizar, sí, en los 14 días siguientes a recibirlos. Los personalizados (con nombre, colores elegidos o a medida) no admiten devolución porque se hacen solo para ti, pero si llega con un defecto lo arreglamos o lo repetimos. Lo tienes todo en las <a href="condiciones.html">condiciones de venta</a>.</p>
+      </details>
+      <details>
+        <summary>¿Hacéis piezas de recambio?</summary>
+        <p>Muchas veces sí: mándanos una foto y las medidas en el formulario de presupuesto y te decimos si se puede imprimir y cuánto costaría.</p>
+      </details>
+      <details>
         <summary>¿Por qué el pedido se envía por mensaje?</summary>
         <p>Somos un laboratorio pequeño: preferimos confirmar cada pedido contigo antes de imprimir, para que salga exactamente como lo quieres.</p>
       </details>
@@ -166,6 +214,7 @@
     </div>
     <nav aria-label="Redes y enlaces">
       <a href="../">Todos nuestros enlaces</a>
+      <a href="condiciones.html">Condiciones de venta y privacidad</a>
       <a href="https://www.instagram.com/labki_3d/" target="_blank" rel="noopener noreferrer">Instagram</a>
       <a href="https://www.tiktok.com/@labki_3d" target="_blank" rel="noopener noreferrer">TikTok</a>
       <a href="https://www.vinted.es/brand/16168733-labki" target="_blank" rel="noopener noreferrer">Vinted</a>

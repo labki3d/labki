@@ -1,0 +1,14 @@
+{
+  "name": "Labki · Panel de pedidos",
+  "short_name": "Labki Pedidos",
+  "start_url": "/panel/?app=1",
+  "scope": "/panel/",
+  "display": "browser",
+  "background_color": "#45357F",
+  "theme_color": "#45357F",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

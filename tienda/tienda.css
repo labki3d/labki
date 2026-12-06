@@ -86,7 +86,6 @@ button { font: inherit; }
 .punto, .chispa { fill: var(--azul); }
 .letras { fill: var(--indigo); }
 .arroba { fill: var(--indigo); text-anchor: middle; font-size: 15px; font-weight: 500; letter-spacing: 2px; }
-.kifu { position: absolute; width: 42%; max-width: 170px; left: -6%; bottom: -76px; }
 .capas-borde { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 5px; }
 .capas-borde span { height: 5px; background: var(--indigo); }
 .capas-borde span:nth-child(1) { opacity: 0.25; }
@@ -121,10 +120,9 @@ button { font: inherit; }
 .boton-pequeno { min-height: 44px; padding: 0 18px; font-size: 15px; }
 
 /* ---------- a medida y pasos ---------- */
-.medida-fila { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
-.medida-fila > div { flex: 999 1 420px; }
+.medida-fila { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
 .texto-claro { margin: 16px 0 0; max-width: 560px; color: var(--crema); font-size: 18px; }
-.pasos-medida { flex: 1 1 320px; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: paso; }
+.pasos-medida { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: paso; }
 .pasos-medida li { background: rgba(251, 243, 210, 0.1); border: 2px solid rgba(246, 229, 155, 0.5); border-radius: 18px; padding: 16px 18px 16px 62px; position: relative; counter-increment: paso; }
 .pasos-medida li::before { content: counter(paso); position: absolute; left: 16px; top: 15px; width: 32px; height: 32px; border-radius: 50%; background: var(--mantequilla); color: var(--indigo); font-weight: 700; display: grid; place-items: center; }
 .pasos-medida strong, .pasos li strong { display: block; }
@@ -226,8 +224,7 @@ dialog::backdrop { background: rgba(31, 26, 51, 0.55); }
   .marca { margin-right: auto; }
   .seccion { padding: 60px 0; }
   .portada { padding: 36px 0 64px; }
-  .kifu { bottom: -64px; }
-  .sello { width: min(100%, 270px); }
+    .sello { width: min(100%, 270px); }
   .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .tarjeta-imagen { padding: 12px; }
   .tarjeta-cuerpo { padding: 12px; gap: 4px; }
@@ -243,3 +240,33 @@ dialog::backdrop { background: rgba(31, 26, 51, 0.55); }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- portada índigo ---------- */
+.portada-indigo { background: var(--indigo); color: var(--crema); }
+.portada-indigo h1 { color: var(--crema); }
+.portada-indigo .entradilla { color: var(--lavanda); }
+.portada-indigo .ventajas { color: var(--crema); }
+.portada-indigo .chispa-mini { background: var(--mantequilla); }
+.portada-indigo .sello { filter: drop-shadow(0 10px 0 rgba(31, 26, 51, 0.35)); }
+.portada-indigo .sello-borde { fill: var(--mantequilla); }
+.portada-indigo .capas-borde span { background: var(--mantequilla); }
+.boton-claro { background: transparent; color: var(--crema); border-color: var(--crema); }
+.boton-claro:hover { background: rgba(251, 243, 210, 0.1); }
+
+/* ---------- buscador ---------- */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.buscador { display: flex; flex-wrap: wrap; gap: 10px; margin: -12px 0 24px; }
+.buscador input, .buscador select { min-height: 48px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--indigo); background: #fff; font: inherit; font-size: 16px; color: var(--tinta); }
+.buscador input { flex: 1 1 260px; }
+.buscador select { flex: 0 1 240px; }
+.sin-resultados { background: var(--crema); border-radius: 16px; padding: 18px; text-align: center; }
+
+/* ---------- presupuesto ---------- */
+.medida-texto { flex: 1 1 min(380px, 100%); min-width: 0; }
+.medida-texto .pasos-medida { margin-top: 26px; }
+.presupuesto { flex: 1 1 min(420px, 100%); min-width: 0; box-sizing: border-box; background: #fff; color: var(--tinta); border-radius: 24px; padding: 26px; display: grid; gap: 14px; box-shadow: 0 6px 0 #2A1F57; }
+.presupuesto h3 { font-size: 30px; }
+.dos-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; }
+.presupuesto .campo input, .presupuesto .campo select, .presupuesto .campo textarea { width: 100%; min-width: 0; box-sizing: border-box; }
+@media (max-width: 760px) { .presupuesto { padding: 20px 16px; } }
+.nota-clara { margin: 0; font-size: 13px; color: var(--suave); text-align: center; }

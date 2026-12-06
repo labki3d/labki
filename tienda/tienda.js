@@ -96,7 +96,8 @@
   }
 
   // ---------- catálogo ----------
-  var filtroActual = "todos";
+  var filtroActual = "todos", busqueda = "", orden = "destacados";
+  function normalizar(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
   function pintarFiltros() {
     var cont = $("filtros");
     cont.textContent = "";
@@ -110,10 +111,18 @@
   function pintarRejilla() {
     var cont = $("rejilla");
     cont.textContent = "";
-    PRODUCTOS
+    var q = normalizar(busqueda).trim();
+    var lista = PRODUCTOS
       .filter(function (p) { return filtroActual === "todos" || p.categoria === filtroActual; })
-      .sort(function (a, b) { return (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0); })
-      .forEach(function (p) {
+      .filter(function (p) { return !q || normalizar(p.nombre + " " + p.descripcion + " " + p.categoria).indexOf(q) >= 0; })
+      .sort(function (a, b) {
+        if (orden === "precio-asc") return a.precio - b.precio;
+        if (orden === "precio-desc") return b.precio - a.precio;
+        if (orden === "nombre") return a.nombre.localeCompare(b.nombre, "es");
+        return (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0);
+      });
+    $("sin-resultados").hidden = lista.length > 0;
+    lista.forEach(function (p) {
         var abrir = function () { abrirFicha(p.id); };
         cont.appendChild(el("article", { clase: "tarjeta" }, [
           el("button", { clase: "tarjeta-imagen", type: "button", "aria-label": "Ver " + p.nombre, onclick: abrir }, [imagenProducto(p)]),
@@ -364,9 +373,9 @@
   }
 
   function pintarResumen(c) {
-    $("cesta-titulo").textContent = "Envía tu pedido";
-    c.appendChild(el("button", { clase: "paso-atras", type: "button", texto: "‹ Cambiar mis datos", onclick: function () { paso = "datos"; pintarCesta(); } }));
-    c.appendChild(el("p", null, ["Tu código de pedido es ", el("span", { clase: "codigo", texto: pedidoListo.codigo }), ". Elige cómo enviárnoslo y te responderemos para confirmar."]));
+    $("cesta-titulo").textContent = pedidoListo.tipo === "presupuesto" ? "Envía tu solicitud" : "Envía tu pedido";
+    if (pedidoListo.tipo !== "presupuesto") c.appendChild(el("button", { clase: "paso-atras", type: "button", texto: "‹ Cambiar mis datos", onclick: function () { paso = "datos"; pintarCesta(); } }));
+    c.appendChild(el("p", null, [pedidoListo.tipo === "presupuesto" ? "Tu código de solicitud es " : "Tu código de pedido es ", el("span", { clase: "codigo", texto: pedidoListo.codigo }), ". Elige cómo enviárnoslo y te responderemos para confirmar."]));
     var visible = pedidoListo.texto.replace(/\n#LABKI:[^#]*#$/, "");
     c.appendChild(el("div", { clase: "resumen-pedido", texto: visible }));
     if (CFG.pago) c.appendChild(el("p", { clase: "nota-plazo", texto: "Pago: " + CFG.pago + "." }));
@@ -388,10 +397,41 @@
     }
     botones.appendChild(el("button", { clase: "paso-atras", type: "button", texto: "Solo copiar el pedido", onclick: function () { copiar(pedidoListo.texto).then(function () { aviso("Pedido copiado"); }); } }));
     c.appendChild(botones);
+    var esPresupuesto = pedidoListo.tipo === "presupuesto";
     c.appendChild(el("button", {
-      clase: "boton boton-secundario ancho", type: "button", texto: "Ya lo he enviado, vaciar la cesta",
-      onclick: function () { cesta = []; guardar(); paso = "lista"; pedidoListo = null; $("cesta").close(); aviso("¡Gracias! Te respondemos muy pronto."); }
+      clase: "boton boton-secundario ancho", type: "button", texto: esPresupuesto ? "Ya la he enviado" : "Ya lo he enviado, vaciar la cesta",
+      onclick: function () {
+        if (esPresupuesto) { $("f-presupuesto").reset(); } else { cesta = []; guardar(); }
+        paso = "lista"; pedidoListo = null; $("cesta").close(); aviso("¡Gracias! Te respondemos muy pronto.");
+      }
     }));
+  }
+
+  // ---------- presupuesto a medida ----------
+  function enviarPresupuesto(ev) {
+    ev.preventDefault();
+    var v = function (id) { return ($(id).value || "").trim(); };
+    var err = $("pr-error"); err.textContent = "";
+    if (v("pr-desc").length < 10) { err.textContent = "Cuéntanos un poco más qué necesitas (al menos una frase)."; $("pr-desc").focus(); return; }
+    if (!v("pr-nombre") || !v("pr-contacto")) { err.textContent = "Necesitamos tu nombre y un teléfono o usuario para responderte."; return; }
+    var enlace = v("pr-enlace");
+    if (enlace && !/^https?:\/\//i.test(enlace)) enlace = "https://" + enlace;
+    var cantidad = Math.max(1, Math.min(500, parseInt(v("pr-cantidad"), 10) || 1));
+    var codigo = codigoPedido();
+    var detalle = [v("pr-desc"), v("pr-medidas") ? "Medidas: " + v("pr-medidas") : "", v("pr-colores") ? "Colores: " + v("pr-colores") : "", enlace ? "Referencia: " + enlace : ""].filter(Boolean).join(" · ");
+    var datosPanel = { v: 1, t: "presupuesto", c: codigo, f: new Date().toISOString(), n: v("pr-nombre"), k: v("pr-contacto"), e: "envio", d: "", o: (v("pr-fecha") ? "Lo quiere para el " + v("pr-fecha") + ". " : "") + "Presupuesto a medida: falta poner precio.", lim: v("pr-fecha"),
+      i: [{ id: "a-medida", n: "A medida: " + v("pr-tipo"), q: cantidad, p: 0, t: detalle, v: "", b: "", r: "" }], s: 0, x: 0, T: 0 };
+    var texto = "¡Hola, Labki! Quiero pedir un presupuesto:\n\n";
+    texto += "• Qué: " + v("pr-tipo") + "\n• Descripción: " + v("pr-desc") + "\n";
+    if (v("pr-medidas")) texto += "• Medidas: " + v("pr-medidas") + "\n";
+    texto += "• Cantidad: " + cantidad + "\n";
+    if (v("pr-colores")) texto += "• Colores: " + v("pr-colores") + "\n";
+    if (v("pr-fecha")) texto += "• Para el: " + new Date(v("pr-fecha") + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "long" }) + "\n";
+    if (enlace) texto += "• Referencia: " + enlace + "\n";
+    texto += "\nNombre: " + v("pr-nombre") + "\nContacto: " + v("pr-contacto") + "\n\nCódigo de solicitud: " + codigo + "\n";
+    texto += "#LABKI:" + btoa(unescape(encodeURIComponent(JSON.stringify(datosPanel)))) + "#";
+    pedidoListo = { codigo: codigo, texto: texto, total: 0, tipo: "presupuesto" };
+    paso = "resumen"; pintarCesta(); $("cesta").showModal();
   }
 
   // ---------- inicio ----------
@@ -399,9 +439,11 @@
     $("anio").textContent = new Date().getFullYear();
     if (CFG.pago) $("paso-pago").textContent = "Te respondemos para confirmar. Pago: " + CFG.pago + ".";
     if (CFG.plazo) { $("paso-plazo").textContent = CFG.plazo + ", revisando cada pieza a mano."; $("faq-plazo").textContent = CFG.plazo + ". Si lo necesitas para una fecha, dínoslo en las notas."; }
-    if (CFG.whatsapp) $("boton-encargo").href = "https://wa.me/" + encodeURIComponent(CFG.whatsapp) + "?text=" + encodeURIComponent("¡Hola, Labki! Tengo una idea para un encargo a medida:");
     pintarFiltros();
     pintarRejilla();
+    $("buscar").addEventListener("input", function () { busqueda = $("buscar").value; pintarRejilla(); });
+    $("ordenar").addEventListener("change", function () { orden = $("ordenar").value; pintarRejilla(); });
+    $("f-presupuesto").addEventListener("submit", enviarPresupuesto);
     guardar();
     $("anadir").addEventListener("click", anadirDesdeFicha);
     $("menos").addEventListener("click", function () { var i = $("ficha-cantidad"); i.value = Math.max(1, (parseInt(i.value, 10) || 1) - 1); });

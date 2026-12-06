@@ -1,12 +1,14 @@
 # Labki · página de enlaces
 
-Página que abre el QR de los llaveros: https://labki3d.github.io/labki/
+Dominio: **labki3d.com** (comprado en Cloudflare; DNS apuntando a GitHub Pages, sin proxy). La dirección antigua labki3d.github.io/labki/ redirige sola.
+
+Página que abre el QR de los llaveros: https://labki3d.com/
 
 ## Archivos
 - `index.html` — la página (el logo va dibujado dentro, no depende de imágenes)
 - `styles.css` — colores y letras del manual de marca
 - `script.js` — activa el botón de la tienda
-- `assets/` — icono, logotipo en SVG y Kifu
+- `assets/` — icono y logotipo en SVG
 
 ## Poner el enlace de la tienda
 En `index.html`, busca `id="enlace-tienda"` y escribe la dirección en `data-url`:
@@ -23,7 +25,7 @@ Mientras esté vacío, el botón muestra «Abrimos muy pronto».
 
 # Tienda (`/tienda`)
 
-https://labki3d.github.io/labki/tienda/
+https://labki3d.com/tienda/
 
 - `tienda/productos.js` — productos y precios (Navidad y joyeros: los de Vinted; llaveros: precios de **ejemplo**)
 - `tienda/img/fotos/` — fotos de los productos: `<id>.jpg` (sin foto sale un dibujo de Labki)
