@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <rect y="322" width="512" height="12" fill="#000"/>
+      <rect y="354" width="512" height="12" fill="#000"/>
+      <rect y="386" width="512" height="12" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="#45357F"/>
+  <rect x="196" y="214" width="104" height="226" rx="52" fill="#F6E59B" mask="url(#m)"/>
+  <path d="M248,52 Q248,148 344,148 Q248,148 248,244 Q248,148 152,148 Q248,148 248,52Z" fill="#BAC3F6"/>
+  <path d="M370,150 Q370,182 402,182 Q370,182 370,214 Q370,182 338,182 Q370,182 370,150Z" fill="#BAC3F6"/>
+  <circle cx="392" cy="392" r="78" fill="#4F84CB" stroke="#45357F" stroke-width="14"/>
+  <path d="M356,394 L382,420 L430,368" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
