@@ -8,7 +8,7 @@ Página que abre el QR de los llaveros: https://labki3d.com/
 - `index.html` — la página (el logo va dibujado dentro, no depende de imágenes)
 - `styles.css` — colores y letras del manual de marca
 - `script.js` — activa el botón de la tienda
-- `assets/` — icono, logotipo en SVG y Kifu
+- `assets/` — icono y logotipo en SVG
 
 ## Poner el enlace de la tienda
 En `index.html`, busca `id="enlace-tienda"` y escribe la dirección en `data-url`:
