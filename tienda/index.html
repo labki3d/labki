@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#45357F">
-<title>Tienda Labki · Piezas impresas en 3D</title>
-<meta name="description" content="Decoración de Navidad, regalos personalizados, joyeros y llaveros impresos en 3D, diseñadas y terminadas a mano por Labki, laboratorio creativo.">
+<title>Tienda Labki · Regalos y decoración impresos en 3D</title>
+<meta name="description" content="Tienda de Labki: decoración de Navidad, regalos personalizados con nombre, joyeros y llaveros impresos en 3D y terminados a mano.">
 <meta property="og:title" content="Tienda Labki · Ideas que se pueden tocar">
 <meta property="og:description" content="Llaveros con tu nombre, llaveros QR y encargos a medida impresos en 3D.">
-<meta property="og:image" content="https://labki3d.com/assets/labki-icono-512.png">
+<meta property="og:image" content="https://labki3d.com/tienda/img/fotos/angel-calado.jpg">
 <meta property="og:url" content="https://labki3d.com/tienda/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Labki">
@@ -19,51 +19,80 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&display=swap">
 <link rel="stylesheet" href="tienda.css">
+<link rel="stylesheet" href="tienda2.css">
+<script src="config.js"></script>
 </head>
-<body>
+<body data-base="" data-pagina="inicio">
+<a class="saltar" href="#catalogo">Saltar a los productos</a>
 
-<a class="saltar" href="#catalogo">Saltar al catálogo</a>
+<div class="barra-aviso">
+  <div class="contenedor barra-aviso-fila">
+    <span><svg class="chispa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z"/></svg><span data-cfg="envio-gratis">Envío a toda España</span></span>
+    <span class="solo-ancho">Hecho a mano en nuestro laboratorio</span>
+    <span class="solo-ancho" data-cfg="pago"></span>
+  </div>
+</div>
 
 <header class="cabecera">
   <div class="contenedor cabecera-fila">
-    <a class="marca" href="./" aria-label="Labki, inicio de la tienda">
-      <img src="../assets/labki-logotipo.svg" alt="Labki" width="120" height="42">
-    </a>
-    <nav class="menu" aria-label="Secciones">
-      <a href="#catalogo">Catálogo</a>
-      <a href="#a-medida">A medida</a>
-      <a href="#como-funciona">Cómo funciona</a>
-      <a href="#preguntas">Preguntas</a>
-    </nav>
+    <details class="menu-movil">
+      <summary aria-label="Abrir el menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav class="menu-movil-panel" aria-label="Menú"><a class="nav-temporada solo-temporada" href="navidad/"><svg class="chispa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z"/></svg>Navidad <span class="ins ins-new">NEW</span></a>
+      <a href="#c=todos" data-cat="todos">Todo</a><a href="#c=navidad" data-cat="navidad">Decoración de Navidad</a><a href="#c=personalizados" data-cat="personalizados">Personalizados</a><a href="#c=joyeros" data-cat="joyeros">Joyeros</a><a href="#c=llaveros" data-cat="llaveros">Llaveros</a>
+      <a href="#a-medida">A medida</a><a href="#preguntas">Ayuda</a></nav>
+    </details>
+    <a class="marca" href="./" aria-label="Labki, inicio de la tienda"><img src="../assets/labki-logotipo.svg" alt="Labki" width="120" height="42"></a>
+    <form class="busqueda" role="search" action="./">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr" for="buscar">Buscar en la tienda</label>
+      <input id="buscar" name="q" type="search" placeholder="Busca belén, ángel, nombre, llavero…" autocomplete="off" enterkeyhint="search">
+    </form>
     <button class="boton-cesta" id="abrir-cesta" type="button" aria-label="Abrir la cesta">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.2 10.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 9Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>
-      <span>Cesta</span>
-      <span class="contador" id="contador-cesta" aria-live="polite">0</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.2 10.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 9Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg><span class="solo-ancho">Cesta</span>
+      <span class="contador" id="contador-cesta" aria-live="polite" hidden>0</span>
     </button>
   </div>
+  <nav class="nav-categorias" aria-label="Categorías"><div class="contenedor nav-categorias-fila"><a class="nav-temporada solo-temporada" href="navidad/"><svg class="chispa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z"/></svg>Navidad <span class="ins ins-new">NEW</span></a>
+      <a href="#c=todos" data-cat="todos">Todo</a><a href="#c=navidad" data-cat="navidad">Decoración de Navidad</a><a href="#c=personalizados" data-cat="personalizados">Personalizados</a><a href="#c=joyeros" data-cat="joyeros">Joyeros</a><a href="#c=llaveros" data-cat="llaveros">Llaveros</a>
+      <a href="#a-medida">A medida</a><a href="#preguntas">Ayuda</a></div></nav>
 </header>
 
 <main>
 
-  <section class="portada portada-indigo">
-    <div class="contenedor portada-fila">
-      <div class="portada-texto">
-        <p class="etiqueta etiqueta-clara">Laboratorio creativo de impresión 3D</p>
-        <h1>Ideas que se pueden tocar</h1>
-        <p class="entradilla">Decoración de Navidad, regalos con nombre, joyeros y llaveros. Diseñadas por nosotros, impresas capa a capa y terminadas a mano.</p>
+  <section class="hero hero-navidad solo-temporada" aria-labelledby="t-hero-nav">
+    <div class="contenedor hero-fila">
+      <div class="hero-texto">
+        <p class="etiqueta etiqueta-clara"><svg class="chispa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z"/></svg> Colección de Navidad <span class="ins ins-new">NEW</span></p>
+        <h1 id="t-hero-nav">Una Navidad que se puede tocar</h1>
+        <p class="entradilla">Belenes con luz, ángeles calados, renos porta velas y adornos con el nombre de cada uno. Impresos en 3D y terminados a mano.</p>
         <div class="acciones">
-          <a class="boton boton-mantequilla" href="#catalogo">Ver el catálogo</a>
+          <a class="boton boton-mantequilla" href="navidad/">Ver la colección</a>
+          <a class="boton boton-claro" href="#c=personalizados" data-cat="personalizados">Regalos con nombre</a>
+        </div>
+        <p class="hero-nota"><svg class="chispa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z"/></svg><span data-cfg="plazo"></span></p>
+      </div>
+      <div class="hero-collage" aria-hidden="false">
+        <figure class="c-foto c1"><img src="img/fotos/belen-iluminado.jpg" alt="Belén iluminado dentro de un árbol, impreso en 3D" width="960" height="1200"></figure>
+        <figure class="c-foto c2"><img src="img/fotos/angel-calado.jpg" alt="Tres ángeles calados con luz" width="960" height="1200"></figure>
+        <figure class="c-foto c3"><img src="img/fotos/reno-portavelas.jpg" alt="Reno porta velas con árbol" width="960" height="1200"></figure>
+        <span class="sello-new solo-temporada" aria-hidden="true">NEW</span>
+      </div>
+    </div>
+    <div class="capas-borde" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  </section>
+
+  <section class="hero portada-indigo fuera-temporada" aria-labelledby="t-hero">
+    <div class="contenedor hero-fila">
+      <div class="hero-texto">
+        <p class="etiqueta etiqueta-clara">Laboratorio creativo de impresión 3D</p>
+        <h1 id="t-hero">Ideas que se pueden tocar</h1>
+        <p class="entradilla">Regalos con nombre, decoración, joyeros y llaveros. Diseñados por nosotros, impresos capa a capa y terminados a mano.</p>
+        <div class="acciones">
+          <a class="boton boton-mantequilla" href="#catalogo">Ver los productos</a>
           <a class="boton boton-claro" href="#a-medida">Pedir un presupuesto</a>
         </div>
-        <ul class="ventajas">
-          <li><span class="chispa-mini" aria-hidden="true"></span>Personalizado para ti</li>
-          <li><span class="chispa-mini" aria-hidden="true"></span>Piezas a medida y recambios</li>
-          <li><span class="chispa-mini" aria-hidden="true"></span>Hecho a mano, pieza a pieza</li>
-          <li><span class="chispa-mini" aria-hidden="true"></span>Pago fácil con Bizum</li>
-        </ul>
       </div>
-      <div class="portada-imagen">
-        <svg class="sello" viewBox="0 0 500 500" role="img" aria-label="Labki, laboratorio creativo. Ideas que se pueden tocar">
+      <div class="portada-imagen"><svg class="sello" viewBox="0 0 500 500" role="img" aria-label="Labki, laboratorio creativo. Ideas que se pueden tocar">
       <defs>
         <path id="arco-sup" d="M 72,250 A 178,178 0 0 1 428,250" fill="none"/>
         <path id="arco-inf" d="M 56,250 A 194,194 0 0 0 444,250" fill="none"/>
@@ -88,31 +117,55 @@
         <path class="chispa" d="M2278,-525 Q2278,-470 2333,-470 Q2278,-470 2278,-415 Q2278,-470 2223,-470 Q2278,-470 2278,-525Z"/>
       </g>
       <text class="arroba" x="250" y="336">@labki_3d</text>
-    </svg>
-      </div>
+    </svg></div>
     </div>
-    <div class="capas-borde" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="capas-borde" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  </section>
+
+  <section class="confianza" aria-label="Por qué comprar en Labki"><ul class="contenedor confianza-fila"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11Z"/><path d="M12 10.5a2 2 0 1 0 0-.01"/></svg><span><strong>Hecho a mano</strong><small>Cada pieza, revisada una a una</small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="M14 6l4 4"/></svg><span><strong>Personalizado</strong><small>Con tu nombre y tus colores</small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3Z"/><path d="M14 10h4l3 3v3h-7Z"/><path d="M7 19a2 2 0 1 0 0-.01"/><path d="M17 19a2 2 0 1 0 0-.01"/></svg><span><strong><span data-cfg="envio-gratis">Envío a toda España</span></strong><small><span data-cfg="plazo"></span></small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4Z"/><path d="M4 10h16"/></svg><span><strong>Pago fácil</strong><small>Bizum o transferencia</small></span></li></ul></section>
+
+  <section class="seccion seccion-compacta" aria-labelledby="t-cats">
+    <div class="contenedor">
+      <div class="fila-cab"><div><h2 id="t-cats">Compra por categoría</h2><p class="fila-sub">Encuentra rápido lo que buscas.</p></div></div>
+      <div class="categorias" id="categorias"></div>
+    </div>
+  </section>
+
+  <section class="seccion fila-seccion solo-temporada fila-navidad" data-fila hidden aria-labelledby="t-fila-navidad">
+    <div class="contenedor">
+      <div class="fila-cab">
+        <div><h2 id="t-fila-navidad">Novedades de Navidad <span class="ins ins-new">NEW</span></h2><p class="fila-sub">Recién salidas de la impresora para esta temporada.</p></div>
+        <div class="fila-acciones"><a class="ver-todo" href="navidad/">Ver toda la colección →</a><button class="flecha" type="button" data-mover="-1" aria-label="Anteriores">‹</button><button class="flecha" type="button" data-mover="1" aria-label="Siguientes">›</button></div>
+      </div>
+      <div class="carrusel" id="fila-navidad"></div>
+    </div>
+  </section>
+
+  <section class="seccion fila-seccion " data-fila hidden aria-labelledby="t-fila-favoritos">
+    <div class="contenedor">
+      <div class="fila-cab">
+        <div><h2 id="t-fila-favoritos">Regalos para todo el año</h2><p class="fila-sub">Personalizados, joyeros y llaveros.</p></div>
+        <div class="fila-acciones"><a class="ver-todo" href="#catalogo">Ver todo →</a><button class="flecha" type="button" data-mover="-1" aria-label="Anteriores">‹</button><button class="flecha" type="button" data-mover="1" aria-label="Siguientes">›</button></div>
+      </div>
+      <div class="carrusel" id="fila-favoritos"></div>
+    </div>
   </section>
 
   <section class="seccion" id="catalogo" aria-labelledby="titulo-catalogo">
     <div class="contenedor">
-      <div class="seccion-cabecera">
-        <h2 id="titulo-catalogo">Catálogo</h2>
-        <div class="filtros" role="tablist" aria-label="Filtrar por categoría" id="filtros"></div>
+      <div class="catalogo-cab">
+        <div><h2 id="titulo-catalogo">Todos los productos</h2><p class="fila-sub" id="resultados" aria-live="polite"></p></div>
+        <div class="catalogo-orden"><label for="ordenar">Ordenar por</label>
+          <select id="ordenar">
+            <option value="destacados">Recomendados</option>
+            <option value="precio-asc">Precio: de menor a mayor</option>
+            <option value="precio-desc">Precio: de mayor a menor</option>
+            <option value="nombre">Nombre (A–Z)</option>
+          </select></div>
       </div>
-      <div class="buscador">
-        <label class="sr" for="buscar">Buscar en el catálogo</label>
-        <input id="buscar" type="search" placeholder="Buscar: belén, llavero, nombre…" autocomplete="off">
-        <label class="sr" for="ordenar">Ordenar</label>
-        <select id="ordenar">
-          <option value="destacados">Destacados</option>
-          <option value="precio-asc">Precio: de menor a mayor</option>
-          <option value="precio-desc">Precio: de mayor a menor</option>
-          <option value="nombre">Nombre (A–Z)</option>
-        </select>
-      </div>
-      <p class="sin-resultados" id="sin-resultados" hidden>No hay productos con esa búsqueda. ¿Lo buscas a medida? <a href="#a-medida">Pídenos un presupuesto</a>.</p>
-      <div class="rejilla" id="rejilla"></div>
+      <div class="filtros" role="tablist" aria-label="Filtrar por categoría" id="filtros"></div>
+      <p class="sin-resultados" id="sin-resultados" hidden>No encontramos nada con esa búsqueda. ¿Lo buscas a medida? <a href="#a-medida">Pídenos un presupuesto</a>.</p>
+      <div class="rejilla rejilla-tienda" id="rejilla"></div>
     </div>
   </section>
 
@@ -207,20 +260,28 @@
     </div>
   </section>
 
+
 </main>
 
 <footer class="pie">
-  <div class="contenedor pie-fila">
-    <div>
-      <img src="../assets/labki-isotipo.svg" alt="" width="44" height="44">
+  <div class="contenedor pie-rejilla">
+    <div class="pie-marca">
+      <img src="../assets/labki-logotipo.svg" alt="Labki" width="120" height="42" class="pie-logo">
       <p class="pie-lema">Ideas que se pueden tocar.</p>
+      <p class="pie-texto">Laboratorio creativo de impresión 3D. Diseñamos, imprimimos y terminamos a mano cada pieza.</p>
     </div>
-    <nav aria-label="Redes y enlaces">
-      <a href="../">Todos nuestros enlaces</a>
-      <a href="condiciones.html">Condiciones de venta y privacidad</a>
-      <a href="https://www.instagram.com/labki_3d/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://www.tiktok.com/@labki_3d" target="_blank" rel="noopener noreferrer">TikTok</a>
+    <nav aria-label="Tienda"><h3>Tienda</h3>
+      <a class="solo-temporada" href="navidad/">Colección de Navidad</a>
+      <a href="#c=navidad">Decoración de Navidad</a><a href="#c=personalizados">Personalizados</a><a href="#c=joyeros">Joyeros</a><a href="#c=llaveros">Llaveros</a><a href="#a-medida">Encargos a medida</a>
+    </nav>
+    <nav aria-label="Ayuda"><h3>Ayuda</h3>
+      <a href="#como-funciona">Cómo funciona un pedido</a><a href="#preguntas">Preguntas frecuentes</a><a href="condiciones.html">Condiciones de venta y privacidad</a>
+    </nav>
+    <nav aria-label="Redes"><h3>Síguenos</h3>
+      <a href="https://www.instagram.com/labki_3d/" target="_blank" rel="noopener noreferrer">Instagram · @labki_3d</a>
+      <a href="https://www.tiktok.com/@labki_3d" target="_blank" rel="noopener noreferrer">TikTok · @labki_3d</a>
       <a href="https://www.vinted.es/brand/16168733-labki" target="_blank" rel="noopener noreferrer">Vinted</a>
+      <a href="../">Todos nuestros enlaces</a>
     </nav>
   </div>
   <div class="contenedor pie-legal">© <span id="anio"></span> Labki · Hecho capa a capa en nuestro pequeño laboratorio.</div>
@@ -230,8 +291,9 @@
 <dialog class="ficha" id="ficha" aria-labelledby="ficha-titulo">
   <form method="dialog" class="cerrar-fila"><button class="cerrar" aria-label="Cerrar">×</button></form>
   <div class="ficha-cuerpo">
-    <div class="ficha-imagen" id="ficha-imagen"></div>
+    <div class="ficha-galeria"><div class="ficha-imagen" id="ficha-imagen"></div><div class="ficha-miniaturas" id="ficha-miniaturas" hidden></div></div>
     <div class="ficha-datos">
+      <p class="ficha-insignias" id="ficha-insignias"></p>
       <h2 id="ficha-titulo"></h2>
       <p class="precio" id="ficha-precio"></p>
       <p id="ficha-descripcion"></p>
@@ -264,7 +326,6 @@
 
 <div class="aviso-flotante" id="aviso-flotante" role="status" aria-live="polite"></div>
 
-<script src="config.js"></script>
 <script src="productos.js"></script>
 <script src="tienda.js"></script>
 </body>
