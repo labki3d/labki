@@ -1040,7 +1040,7 @@ function seccionEnvios(){var e=enviosDoc(),s=el("section",{clase:"panel"},[el("h
   el("li",{texto:"Cread la cuenta en stripe.com con vuestros datos y la cuenta del banco, y activad Bizum en Ajustes → Métodos de pago."}),
   el("li",{texto:"En Desarrolladores → Claves de API, copiad la «Clave secreta» (empieza por sk_). Para probar sin cobrar, usad primero la de modo de prueba (sk_test_)."}),
   el("li",{texto:"Abrid el proyecto «Labki Panel» en script.google.com → Configuración del proyecto (rueda) → Propiedades del script → Añadir propiedad: nombre STRIPE_SECRET y como valor la clave. Guardad."}),
-  el("li",{texto:"Listo: en la tienda, los productos en stock muestran «En stock» y la cesta ofrece «Pagar». Cada venta pagada entra sola en Pedidos, descuenta el stock y os avisa al móvil."})])]));
+  el("li",{texto:"Listo: en la tienda, los productos en stock muestran «En stock» y la cesta ofrece «Pagar». Cada venta pagada entra sola en Pedidos, descuenta el stock y os avisa al móvil."}),el("li",{texto:"IVA con Stripe Tax (opcional): en Stripe → Impuestos poned la dirección de origen y el registro de España; después añadid la propiedad STRIPE_TAX con valor 1. Los precios ya se envían con el IVA incluido."}),el("li",{texto:"Facturas automáticas (opcional): añadid la propiedad STRIPE_FACTURA con valor 1 y Stripe enviará la factura al cliente después de pagar."})])]));
  return s}
 
 // ---------- ajustes ----------
