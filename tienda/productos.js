@@ -15,57 +15,60 @@
 //  variantes   { etiqueta, opciones: [...] } o null
 //  colores     true si el cliente elige color de base y de relieve
 //  vinted      true si también está a la venta en Vinted
+//  fotos       lista de fotos en img/fotos (la primera es la principal)
+//  temporada   "navidad": sale en la página de Navidad y con la marca NEW
+//              mientras dure la temporada (ver config.js)
 //  destacado   sale primero
 //  agotado     true para mostrarlo sin poder comprarlo
 // =====================================================================
 window.LABKI_PRODUCTOS = [
   // ---------- Navidad (Vinted) ----------
-  { id: "belen-iluminado", nombre: "Belén decorativo iluminado", categoria: "navidad", precio: 20, imagen: "foto",
+  { id: "belen-iluminado", fotos: ["belen-iluminado.jpg"], temporada: "navidad", nombre: "Belén decorativo iluminado", categoria: "navidad", precio: 20, imagen: "foto",
     descripcion: "Un belén completo que se ilumina por dentro. La pieza central de la Navidad en casa.",
     detalles: ["Impreso en 3D y terminado a mano"], vinted: true, destacado: true },
-  { id: "reyes-magos", nombre: "Figuras de los Reyes Magos", categoria: "navidad", precio: 14.99, imagen: "foto",
+  { id: "reyes-magos", fotos: ["reyes-magos.jpg"], temporada: "navidad", nombre: "Figuras de los Reyes Magos", categoria: "navidad", precio: 14.99, imagen: "foto",
     descripcion: "Melchor, Gaspar y Baltasar para completar el belén.",
     detalles: ["Impreso en 3D y terminado a mano"], vinted: true, destacado: true },
-  { id: "belen-portal-led", nombre: "Belén con portal para luz LED", categoria: "navidad", precio: 7.99, imagen: "foto",
+  { id: "belen-portal-led", fotos: ["belen-portal-led.jpg"], temporada: "navidad", nombre: "Belén con portal para luz LED", categoria: "navidad", precio: 7.99, imagen: "foto",
     descripcion: "Belén con portal preparado para poner una luz LED dentro.",
     detalles: ["Impreso en 3D", "Hueco para luz LED"], vinted: true, destacado: true },
-  { id: "belen-decorativo", nombre: "Belén decorativo", categoria: "navidad", precio: 5.99, imagen: "foto",
+  { id: "belen-decorativo", fotos: ["belen-iluminado.jpg"], temporada: "navidad", nombre: "Belén decorativo", categoria: "navidad", precio: 5.99, imagen: "foto",
     descripcion: "Un belén sencillo y bonito para cualquier rincón.",
     detalles: ["Impreso en 3D"], vinted: true },
-  { id: "figura-vela", nombre: "Figura navideña con base para vela o LED", categoria: "navidad", precio: 5, imagen: "foto",
+  { id: "figura-vela", fotos: ["figura-vela.jpg", "reno-portavelas.jpg"], temporada: "navidad", nombre: "Figura navideña con base para vela o LED", categoria: "navidad", precio: 5, imagen: "foto",
     descripcion: "Figura de Navidad con base para poner una vela o una luz LED.",
     detalles: ["Impreso en 3D", "Usa preferiblemente vela LED"], vinted: true },
-  { id: "reno-portavelas", nombre: "Reno porta velas", categoria: "navidad", precio: 3.99, imagen: "foto",
+  { id: "reno-portavelas", fotos: ["reno-portavelas.jpg", "figura-vela.jpg"], temporada: "navidad", nombre: "Reno porta velas", categoria: "navidad", precio: 3.99, imagen: "foto",
     descripcion: "Figura navideña de reno con hueco para vela.",
     detalles: ["Impreso en 3D", "Usa preferiblemente vela LED"], vinted: true },
-  { id: "cascanueces", nombre: "Cascanueces navideño", categoria: "navidad", precio: 3.99, imagen: "foto",
+  { id: "cascanueces", fotos: ["cascanueces.jpg"], temporada: "navidad", nombre: "Cascanueces navideño", categoria: "navidad", precio: 3.99, imagen: "foto",
     descripcion: "Cascanueces decorativo, un clásico de la Navidad.",
     detalles: ["Impreso en 3D", "Decorativo"], vinted: true },
-  { id: "bandeja-pueblito", nombre: "Bandeja navideña de pueblito", categoria: "navidad", precio: 2.99, imagen: "foto",
+  { id: "bandeja-pueblito", fotos: ["bandeja-pueblito.jpg"], temporada: "navidad", nombre: "Bandeja navideña de pueblito", categoria: "navidad", precio: 2.99, imagen: "foto",
     descripcion: "Bandeja decorativa con forma de pueblito navideño.",
     detalles: ["Impreso en 3D"], vinted: true },
-  { id: "mini-arbol", nombre: "Mini árbol de Navidad con estrella", categoria: "navidad", precio: 2.99, imagen: "foto",
+  { id: "mini-arbol", fotos: ["mini-arbol.jpg"], temporada: "navidad", nombre: "Mini árbol de Navidad con estrella", categoria: "navidad", precio: 2.99, imagen: "foto",
     descripcion: "Un arbolito con su estrella para la mesa, una estantería o un escritorio.",
     detalles: ["Impreso en 3D"], vinted: true },
-  { id: "angel-calado", nombre: "Ángel navideño calado", categoria: "navidad", precio: 1.5, imagen: "foto",
+  { id: "angel-calado", fotos: ["angel-calado.jpg"], temporada: "navidad", nombre: "Ángel navideño calado", categoria: "navidad", precio: 1.5, imagen: "foto",
     descripcion: "Ángel con diseño calado, para colgar o para regalar.",
     detalles: ["Impreso en 3D"], vinted: true },
-  { id: "angel-blanco", nombre: "Ángel blanco calado", categoria: "navidad", precio: 1, imagen: "foto",
+  { id: "angel-blanco", fotos: ["angel-calado.jpg"], temporada: "navidad", nombre: "Ángel blanco calado", categoria: "navidad", precio: 1, imagen: "foto",
     descripcion: "Figura de ángel blanco con diseño calado.",
     detalles: ["Impreso en 3D"], vinted: true },
 
   // ---------- Personalizados (Vinted) ----------
-  { id: "adorno-infantil", nombre: "Adorno infantil personalizable", categoria: "personalizados", precio: 8.99, imagen: "foto",
+  { id: "adorno-infantil", fotos: ["adorno-infantil.jpg", "adorno-infantil-2.jpg", "adorno-infantil-3.jpg"], nombre: "Adorno infantil personalizable", categoria: "personalizados", precio: 8.99, imagen: "foto",
     descripcion: "Adorno para la habitación de los peques, con su nombre.",
     detalles: ["Impreso en 3D", "Personalizado con nombre"],
     texto: { etiqueta: "Nombre", max: 14, ejemplo: "Martina" }, vinted: true, destacado: true },
-  { id: "adorno-nombre", nombre: "Adorno de árbol con nombre", categoria: "personalizados", precio: 2.99, imagen: "foto",
+  { id: "adorno-nombre", fotos: ["adorno-nombre.jpg", "adorno-nombre-2.jpg"], temporada: "navidad", nombre: "Adorno de árbol con nombre", categoria: "personalizados", precio: 2.99, imagen: "foto",
     descripcion: "Adorno para el árbol de Navidad con el nombre que quieras.",
     detalles: ["Impreso en 3D", "Personalizado con nombre"],
     texto: { etiqueta: "Nombre", max: 14, ejemplo: "Hugo" }, vinted: true, destacado: true },
 
   // ---------- Joyeros (Vinted) ----------
-  { id: "porta-anillos", nombre: "Porta anillos y joyero", categoria: "joyeros", precio: 6, imagen: "foto",
+  { id: "porta-anillos", fotos: ["porta-anillos.jpg"], nombre: "Porta anillos y joyero", categoria: "joyeros", precio: 6, imagen: "foto",
     descripcion: "Para guardar anillos, cadenas y pulseras cuando vas al gym, o llevarlos en el bolso, la cartera o la mochila.",
     detalles: ["Impreso en 3D", "Para anillos, cadenas y pulseras"],
     variantes: { etiqueta: "Modelo", opciones: ["Clásico", "Para gym, bolso o mochila", "Para gym, bolso, cartera y mochila", "Kettlebell"] },
@@ -104,8 +107,8 @@ window.LABKI_COLORES = [
 
 window.LABKI_CATEGORIAS = [
   { id: "todos", nombre: "Todo" },
-  { id: "navidad", nombre: "Navidad" },
-  { id: "personalizados", nombre: "Personalizados" },
-  { id: "joyeros", nombre: "Joyeros" },
-  { id: "llaveros", nombre: "Llaveros" },
+  { id: "navidad", nombre: "Navidad", foto: "img/fotos/angel-calado.jpg", texto: "Belenes, ángeles, árboles y figuras con luz" },
+  { id: "personalizados", nombre: "Personalizados", foto: "img/fotos/adorno-infantil.jpg", texto: "Con el nombre que tú quieras" },
+  { id: "joyeros", nombre: "Joyeros", foto: "img/fotos/porta-anillos.jpg", texto: "Para anillos, cadenas y pulseras" },
+  { id: "llaveros", nombre: "Llaveros", foto: "img/llavero-labki.svg", texto: "Con tu nombre, QR o el sello Labki" },
 ];
