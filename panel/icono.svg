@@ -1,16 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <defs>
-    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
-      <rect width="512" height="512" fill="#fff"/>
-      <rect y="322" width="512" height="12" fill="#000"/>
-      <rect y="354" width="512" height="12" fill="#000"/>
-      <rect y="386" width="512" height="12" fill="#000"/>
-    </mask>
-  </defs>
-  <rect width="512" height="512" rx="116" fill="#45357F"/>
-  <rect x="196" y="214" width="104" height="226" rx="52" fill="#F6E59B" mask="url(#m)"/>
-  <path d="M248,52 Q248,148 344,148 Q248,148 248,244 Q248,148 152,148 Q248,148 248,52Z" fill="#BAC3F6"/>
-  <path d="M370,150 Q370,182 402,182 Q370,182 370,214 Q370,182 338,182 Q370,182 370,150Z" fill="#BAC3F6"/>
-  <circle cx="392" cy="392" r="78" fill="#4F84CB" stroke="#45357F" stroke-width="14"/>
-  <path d="M356,394 L382,420 L430,368" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs><clipPath id="ios"><rect width="1024" height="1024" rx="230"/></clipPath>
+<linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7259D6"/><stop offset=".5" stop-color="#5140A3"/><stop offset="1" stop-color="#33256F"/></linearGradient>
+<radialGradient id="luz" cx="50%" cy="28%" r="60%"><stop offset="0" stop-color="#A9B3F5" stop-opacity=".45"/><stop offset="1" stop-color="#A9B3F5" stop-opacity="0"/></radialGradient>
+<linearGradient id="cil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C7A64A"/><stop offset=".18" stop-color="#EFD884"/><stop offset=".36" stop-color="#FFF6CF"/><stop offset=".55" stop-color="#F6E59B"/><stop offset=".85" stop-color="#D9BC5E"/><stop offset="1" stop-color="#B38F33"/></linearGradient>
+<linearGradient id="vert" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#5E4508" stop-opacity=".30"/></linearGradient>
+<linearGradient id="borde" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF8DA" stop-opacity=".35"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#FFF3C4" stop-opacity=".3"/></linearGradient>
+<linearGradient id="surco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D1442" stop-opacity=".85"/><stop offset="1" stop-color="#3B2D78" stop-opacity=".6"/></linearGradient>
+<radialGradient id="est" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E6E9FF"/><stop offset="1" stop-color="#AFB9F4"/></radialGradient>
+<filter id="b6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="b18" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+<filter id="b40" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+<clipPath id="cap"><rect x="405" y="372" width="214" height="468" rx="107.0"/></clipPath>
+<mask id="ranuras" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/><rect x="395" y="634.08" width="234" height="13" fill="#000"/><rect x="395" y="694.92" width="234" height="13" fill="#000"/><rect x="395" y="755.76" width="234" height="13" fill="#000"/></mask>
+</defs>
+<g clip-path="url(#ios)">
+<rect width="1024" height="1024" fill="url(#fondo)"/>
+<rect width="1024" height="1024" fill="url(#luz)"/>
+<!-- sombra de contacto -->
+<ellipse cx="518.0" cy="866" rx="132.68" ry="20" fill="#120B30" opacity=".55" filter="url(#b18)"/>
+<!-- halo del destello -->
+<circle cx="512" cy="262" r="163.4" fill="#C9D0FF" opacity=".30" filter="url(#b40)"/>
+<!-- cápsula por capas -->
+<g clip-path="url(#cap)">
+  <rect x="405" y="372" width="214" height="468" fill="url(#cil)"/>
+  <rect x="405" y="372" width="214" height="468" fill="url(#vert)"/>
+  <rect x="405" y="624.08" width="214" height="10" fill="#6E5410" opacity=".28"/><rect x="405" y="684.92" width="214" height="10" fill="#6E5410" opacity=".28"/><rect x="405" y="745.76" width="214" height="10" fill="#6E5410" opacity=".28"/><rect x="405" y="634.08" width="214" height="13" fill="url(#surco)"/><rect x="405" y="694.92" width="214" height="13" fill="url(#surco)"/><rect x="405" y="755.76" width="214" height="13" fill="url(#surco)"/><rect x="405" y="647.08" width="214" height="7" fill="url(#borde)"/><rect x="405" y="707.92" width="214" height="7" fill="url(#borde)"/><rect x="405" y="768.76" width="214" height="7" fill="url(#borde)"/>
+  <rect x="443" y="418" width="28" height="378" rx="11" fill="#FFFFFF" opacity=".55" filter="url(#b6)"/>
+</g>
+<!-- destellos -->
+<path d="M516,100 C533.2,254.8 533.2,254.8 688,272 C533.2,289.2 533.2,289.2 516,444 C498.8,289.2 498.8,289.2 344,272 C498.8,254.8 498.8,254.8 516,100Z" fill="#1B1240" opacity=".28" filter="url(#b6)"/>
+<path d="M512,90 C529.2,244.8 529.2,244.8 684,262 C529.2,279.2 529.2,279.2 512,434 C494.8,279.2 494.8,279.2 340,262 C494.8,244.8 494.8,244.8 512,90Z" fill="url(#est)"/>
+<path d="M694,268 C699.0,313.0 699.0,313.0 744,318 C699.0,323.0 699.0,323.0 694,368 C689.0,323.0 689.0,323.0 644,318 C689.0,313.0 689.0,313.0 694,268Z" fill="url(#est)"/>
+<!-- brillo superior sutil -->
+<rect width="1024" height="420" fill="url(#luz)" opacity=".25"/>
+</g>
 </svg>
