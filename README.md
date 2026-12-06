@@ -1,6 +1,8 @@
 # Labki · página de enlaces
 
-Página que abre el QR de los llaveros: https://labki3d.github.io/labki/
+Dominio: **labki3d.com** (comprado en Cloudflare; DNS apuntando a GitHub Pages, sin proxy). La dirección antigua labki3d.github.io/labki/ redirige sola.
+
+Página que abre el QR de los llaveros: https://labki3d.com/
 
 ## Archivos
 - `index.html` — la página (el logo va dibujado dentro, no depende de imágenes)
@@ -23,7 +25,7 @@ Mientras esté vacío, el botón muestra «Abrimos muy pronto».
 
 # Tienda (`/tienda`)
 
-https://labki3d.github.io/labki/tienda/
+https://labki3d.com/tienda/
 
 - `tienda/productos.js` — productos y precios (Navidad y joyeros: los de Vinted; llaveros: precios de **ejemplo**)
 - `tienda/img/fotos/` — fotos de los productos: `<id>.jpg` (sin foto sale un dibujo de Labki)
