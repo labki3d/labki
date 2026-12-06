@@ -1,20 +1,21 @@
-# LABKI Links — GitHub Pages
+# Labki · página de enlaces
 
-Versión final basada en los archivos aportados.
+Página que abre el QR de los llaveros: https://labki3d.github.io/labki/
 
-## Subida
-Sube a la raíz del repositorio `labki`:
-- `index.html`
-- `styles.css`
-- la carpeta `assets` completa
+## Archivos
+- `index.html` — la página (el logo va dibujado dentro, no depende de imágenes)
+- `styles.css` — colores y letras del manual de marca
+- `script.js` — activa el botón de la tienda
+- `assets/` — icono, logotipo en SVG y Kifu
 
-No cambies nombres ni rutas.
+## Poner el enlace de la tienda
+En `index.html`, busca `id="enlace-tienda"` y escribe la dirección en `data-url`:
 
-URL actual:
-https://labki3d.github.io/labki/
+    data-url="https://tu-tienda.com"
 
-Instagram:
-https://www.instagram.com/labki_3d/
+Mientras esté vacío, el botón muestra «Abrimos muy pronto».
 
-TikTok:
-https://www.tiktok.com/@labki_3d
+## Enlaces
+- Instagram: https://www.instagram.com/labki_3d/
+- TikTok: https://www.tiktok.com/@labki_3d
+- Encargos (mensaje directo de Instagram): https://ig.me/m/labki_3d
