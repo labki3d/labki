@@ -155,7 +155,7 @@
     };
     if (p.texto) {
       var input = el("input", { id: "campo-texto", type: "text", maxlength: p.texto.max, placeholder: p.texto.ejemplo, autocomplete: "off" });
-      input.addEventListener("input", actualizar);
+      input.addEventListener("input", function () { $("ficha-aviso").textContent = ""; actualizar(); });
       opciones.appendChild(el("div", { clase: "campo" }, [
         el("label", { for: "campo-texto", texto: p.texto.etiqueta }),
         input,
