@@ -38,8 +38,8 @@ body {
   align-items: center;
   padding: 36px 22px 28px;
   background:
-    repeating-linear-gradient(0deg, transparent 0 22px, rgba(69, 53, 127, 0.035) 22px 26px),
-    var(--crema);
+    repeating-linear-gradient(0deg, transparent 0 22px, rgba(186, 195, 246, 0.045) 22px 26px),
+    var(--indigo);
 }
 
 /* ---------- cabecera ---------- */
@@ -50,9 +50,10 @@ body {
   width: min(62vw, 230px);
   height: auto;
   margin: 0 auto 18px;
+  filter: drop-shadow(0 8px 0 rgba(31, 26, 51, 0.35));
   animation: entrada 0.7s cubic-bezier(.2, .8, .2, 1) both;
 }
-.sello-borde { fill: var(--indigo); }
+.sello-borde { fill: var(--mantequilla); }
 .sello-fondo { fill: var(--crema); }
 .sello-linea { fill: none; stroke: var(--indigo); stroke-width: 2; opacity: 0.45; }
 .arco { fill: var(--indigo); text-anchor: middle; font-family: Fraunces, Georgia, serif; font-weight: 500; }
@@ -68,7 +69,7 @@ body {
   font-weight: 400;
   font-size: clamp(28px, 8vw, 36px);
   line-height: 1.05;
-  color: var(--indigo);
+  color: var(--crema);
   text-wrap: balance;
 }
 
@@ -79,7 +80,7 @@ body {
   font-style: italic;
   font-size: 17px;
   line-height: 1.4;
-  color: var(--texto-suave);
+  color: var(--lavanda);
 }
 
 /* ---------- enlaces ---------- */
@@ -102,8 +103,8 @@ body {
   text-decoration: none;
   color: var(--tinta);
   background: #FFFFFF;
-  border: 2px solid var(--indigo);
-  box-shadow: 0 4px 0 var(--indigo);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 5px 0 #2A1F57;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
   animation: entrada 0.6s cubic-bezier(.2, .8, .2, 1) both;
 }
@@ -113,15 +114,17 @@ body {
 .enlace:nth-child(4) { animation-delay: 0.26s; }
 .enlace:nth-child(5) { animation-delay: 0.32s; }
 
-.enlace:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--indigo); }
-.enlace:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--indigo); }
-.enlace:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+.enlace:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #2A1F57; }
+.enlace:active { transform: translateY(3px); box-shadow: 0 1px 0 #2A1F57; }
+.enlace:focus-visible { outline: 3px solid var(--mantequilla); outline-offset: 3px; }
 
-.enlace-principal { background: var(--indigo); color: var(--crema); }
-.enlace-principal .texto small { color: var(--mantequilla); }
-.enlace-principal .flecha { color: var(--mantequilla); }
+.enlace-principal { background: var(--mantequilla); color: var(--indigo); border-color: var(--mantequilla); }
+.enlace-principal .texto small { color: var(--indigo); }
+.enlace-principal .flecha { color: var(--indigo); }
+.enlace-principal .icono { background: var(--indigo); }
+.enlace-principal .icono svg * { stroke: var(--mantequilla); }
 .enlace-principal.pronto { cursor: default; }
-.enlace-principal.pronto:hover { transform: none; box-shadow: 0 4px 0 var(--indigo); }
+.enlace-principal.pronto:hover { transform: none; box-shadow: 0 5px 0 #2A1F57; }
 
 .icono {
   width: 56px;
@@ -142,31 +145,20 @@ body {
 
 .flecha { font-size: 34px; line-height: 1; font-weight: 400; color: var(--indigo); }
 
-/* ---------- Kifu y pie ---------- */
-.kifu {
-  position: absolute;
-  left: -46px;
-  bottom: 64px;
-  width: 170px;
-  height: auto;
-  z-index: 2;
-  pointer-events: none;
-  animation: saludo 0.9s 0.4s cubic-bezier(.2, .8, .2, 1) both;
-}
+/* ---------- pie ---------- */
 
 .pie {
   margin-top: auto;
-  padding-top: 130px;
+  padding-top: 40px;
   text-align: center;
   position: relative;
   z-index: 4;
 }
-.pie p { margin: 10px 0 0; font-size: 14px; color: var(--texto-suave); }
+.pie p { margin: 10px 0 0; font-size: 14px; color: var(--lavanda); }
 .capas { width: 64px; margin: 0 auto; display: grid; gap: 4px; }
-.capas span { height: 4px; border-radius: 2px; background: var(--azul); }
+.capas span { height: 4px; border-radius: 2px; background: var(--mantequilla); }
 
 @keyframes entrada { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@keyframes saludo { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
@@ -174,5 +166,6 @@ body {
 
 @media (min-width: 700px) {
   body { padding: 32px; }
-  .page { min-height: 860px; border-radius: 34px; border: 2px solid var(--indigo); box-shadow: 0 10px 0 var(--indigo); }
+  body { background: #2A1F57; }
+  .page { min-height: 860px; border-radius: 34px; box-shadow: 0 12px 0 #1F1A33; }
 }
