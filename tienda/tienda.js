@@ -15,6 +15,25 @@
   function esNuevo(p) { return EN_TEMP && !!TEMP && p.temporada === TEMP.id; }
   function ruta(r) { return /^(https?:|data:|\/)/.test(r) ? r : BASE + r; }
   function fotosDe(p) { return p.imagen === "foto" ? (p.fotos && p.fotos.length ? p.fotos : [p.id + ".jpg"]).map(function (f) { return ruta("img/fotos/" + f); }) : []; }
+  // ---------- venta directa (stock del panel) y envíos ----------
+  var DIRECTO = null, pagoSel = { zona: "peninsula", metodo: "correos" };
+  function directo(p) { return !!(p && DIRECTO && DIRECTO.productos && DIRECTO.productos[p.id] && !p.texto && !p.colores && !p.variantes && !p.agotado); }
+  function stockDe(p) { return directo(p) ? DIRECTO.productos[p.id].stock : 0; }
+  function envios() { return (DIRECTO && DIRECTO.envios) || CFG.envios || {}; }
+  function pesoCesta() {
+    var e = envios();
+    return (Number(e.embalaje) || 0) + cesta.reduce(function (a, l) { var d = DIRECTO && DIRECTO.productos && DIRECTO.productos[l.id]; return a + ((d && d.peso) || Number(e.pesoDefecto) || 200) * l.cantidad; }, 0);
+  }
+  function costeEnvio(metodo, zona) {
+    var e = envios();
+    if (metodo === "recogida") return e.recogida ? 0 : null;
+    var m = (e.metodos || []).filter(function (x) { return x.id === metodo; })[0]; if (!m) return null;
+    var t = (m.zonas || {})[zona]; if (!t || !t.length) return null;
+    var peso = pesoCesta(), tramo = t.slice().sort(function (a, b) { return a[0] - b[0]; }).filter(function (r) { return peso <= r[0]; })[0];
+    if (!tramo) return null;
+    if (e.gratisDesde && subtotal() >= e.gratisDesde && (e.gratisZonas || []).indexOf(zona) >= 0) return 0;
+    return Number(tramo[1]);
+  }
   function nombreCategoria(id) { var c = CATEGORIAS.find(function (x) { return x.id === id; }); return c ? c.nombre : ""; }
 
   // ---------- utilidades ----------
@@ -98,9 +117,8 @@
   function subtotal() { return cesta.reduce(function (a, l) { return a + producto(l.id).precio * l.cantidad; }, 0); }
   function gastosEnvio(entrega) {
     if (entrega !== "envio") return 0;
-    var e = CFG.envio || {};
-    if (e.gratisDesde && subtotal() >= e.gratisDesde) return 0;
-    return e.precio || 0;
+    var c = costeEnvio("correos", "peninsula");
+    return c == null ? 0 : c;
   }
 
   // ---------- catálogo ----------
@@ -132,6 +150,8 @@
     return s;
   }
   function anadirRapido(p) {
+    var ya = cesta.filter(function (l) { return l.id === p.id; }).reduce(function (a, l) { return a + l.cantidad; }, 0);
+    if (directo(p) && ya >= stockDe(p)) { aviso("No nos quedan más «" + p.nombre + "» en stock. Puedes pedir más por mensaje desde la ficha."); }
     var linea = { id: p.id, texto: "", variante: "", base: null, relieve: null, cantidad: 1 };
     var igual = cesta.find(function (l) { return l.id === p.id && !l.texto && !l.variante && !l.base; });
     if (igual) igual.cantidad = Math.min(50, igual.cantidad + 1); else cesta.push(linea);
@@ -147,6 +167,7 @@
     media.appendChild(el("span", { clase: "t-insignias" }, [
       esNuevo(p) ? el("span", { clase: "ins ins-new", texto: "NEW" }) : null,
       p.texto ? el("span", { clase: "ins", texto: "Personalizable" }) : null,
+      directo(p) ? el("span", { clase: "ins ins-stock", texto: "En stock" }) : null,
       p.agotado ? el("span", { clase: "ins ins-agotado", texto: "Agotado" }) : null
     ]));
     var accion = p.agotado ? null : el("button", {
@@ -202,6 +223,10 @@
         el("span", { clase: "cat-texto" }, [el("strong", { texto: c.nombre }), el("small", { texto: c.texto || "" }), el("span", { clase: "cat-num", texto: n + " productos →" })])
       ]));
     });
+  }
+  function pintarFilas() {
+    pintarFila("fila-navidad", TEMP && EN_TEMP ? ordenar(PRODUCTOS.filter(function (p) { return p.temporada === TEMP.id; })) : []);
+    pintarFila("fila-favoritos", ordenar(PRODUCTOS.filter(function (p) { return !TEMP || p.temporada !== TEMP.id; })).slice(0, 10));
   }
   function pintarFila(id, lista) {
     var cont = $(id);
@@ -285,6 +310,7 @@
       opciones.appendChild(grupoColores("base", "Color de la base", "indigo", actualizar));
       opciones.appendChild(grupoColores("relieve", "Color del relieve", "mantequilla", actualizar));
     }
+    if (directo(p)) $("ficha-plazo").textContent = "En stock (" + stockDe(p) + (stockDe(p) === 1 ? " disponible" : " disponibles") + "): pagas al momento con tarjeta o Bizum y lo enviamos en 24–48 h laborables.";
     var vinted = $("ficha-vinted");
     vinted.hidden = !(p.vinted && CFG.vinted);
     if (CFG.vinted) vinted.href = CFG.vinted;
@@ -359,13 +385,85 @@
         el("strong", { texto: euros(p.precio * l.cantidad) })
       ]));
     });
-    var e = CFG.envio || {};
+    var e = envios();
     var falta = e.gratisDesde ? e.gratisDesde - subtotal() : 0;
     c.appendChild(el("div", { clase: "totales" }, [
       el("div", null, [el("span", { texto: "Subtotal" }), el("span", { texto: euros(subtotal()) })]),
-      falta > 0 ? el("p", { clase: "nota-plazo", texto: "Te faltan " + euros(falta) + " para el envío gratis." }) : null
+      falta > 0 ? el("p", { clase: "nota-plazo", texto: "Te faltan " + euros(falta) + " para el envío gratis en península." }) : null
     ]));
+    var pagoActivo = DIRECTO && DIRECTO.pago;
+    var pagable = pagoActivo && cesta.every(function (l) { var p = producto(l.id); return directo(p) && !l.texto && l.cantidad <= stockDe(p); });
+    if (pagable) {
+      c.appendChild(bloquePago());
+      c.appendChild(el("button", { clase: "boton-enlace", type: "button", texto: "Prefiero hacer el pedido por mensaje", onclick: function () { paso = "datos"; pintarCesta(); } }));
+      return;
+    }
+    if (pagoActivo && cesta.some(function (l) { return directo(producto(l.id)); }))
+      c.appendChild(el("p", { clase: "nota-stock", texto: "Los productos «En stock» se pueden pagar al momento con tarjeta o Bizum si los compras solos. Con productos personalizados, el pedido se hace por mensaje." }));
     c.appendChild(el("button", { clase: "boton boton-principal ancho", type: "button", texto: "Hacer el pedido", onclick: function () { paso = "datos"; pintarCesta(); } }));
+  }
+
+  function bloquePago() {
+    var e = envios(), caja = el("div", { clase: "pago-directo" });
+    caja.appendChild(el("h3", { clase: "pago-titulo", texto: "Envío y pago" }));
+    var zona = el("select", { id: "pago-zona" });
+    [["peninsula", "Península"], ["baleares", "Islas Baleares"], ["otra", "Canarias, Ceuta o Melilla"]].forEach(function (z) { zona.appendChild(el("option", { value: z[0], texto: z[1] })); });
+    zona.value = pagoSel.zona;
+    zona.addEventListener("change", function () { pagoSel.zona = zona.value; pintarCesta(); });
+    caja.appendChild(el("div", { clase: "campo" }, [el("label", { for: "pago-zona", texto: "¿A dónde lo enviamos?" }), zona]));
+    if (pagoSel.zona === "otra") {
+      caja.appendChild(el("p", { clase: "nota-stock", texto: "Para Canarias, Ceuta y Melilla calculamos el envío a mano (hay aduana). Haz el pedido por mensaje y te decimos el precio." }));
+      caja.appendChild(el("button", { clase: "boton boton-principal ancho", type: "button", texto: "Hacer el pedido por mensaje", onclick: function () { paso = "datos"; pintarCesta(); } }));
+      return caja;
+    }
+    var opciones = (e.metodos || []).map(function (m) { return { id: m.id, nombre: m.nombre, coste: costeEnvio(m.id, pagoSel.zona) }; }).filter(function (o) { return o.coste != null; });
+    if (e.recogida) opciones.push({ id: "recogida", nombre: "Recogida en mano", detalle: "Te escribimos para quedar", coste: 0 });
+    if (!opciones.length) { caja.appendChild(el("p", { clase: "nota-stock", texto: "No hay envío disponible para este pedido. Haz el pedido por mensaje." })); return caja; }
+    if (!opciones.some(function (o) { return o.id === pagoSel.metodo; })) pagoSel.metodo = opciones[0].id;
+    var grupo = el("div", { clase: "opciones-entrega", role: "radiogroup", "aria-label": "Forma de envío" });
+    opciones.forEach(function (o) {
+      var input = el("input", { type: "radio", name: "pago-metodo", value: o.id });
+      if (o.id === pagoSel.metodo) input.checked = true;
+      input.addEventListener("change", function () { pagoSel.metodo = o.id; pintarCesta(); });
+      grupo.appendChild(el("label", { clase: "opcion" }, [input, el("span", null, [el("strong", { texto: o.nombre }), el("br"), o.detalle ? o.detalle + " · " : "", o.coste === 0 ? "Gratis" : euros(o.coste)])]));
+    });
+    caja.appendChild(grupo);
+    var envio = opciones.filter(function (o) { return o.id === pagoSel.metodo; })[0].coste, total = subtotal() + envio;
+    caja.appendChild(el("div", { clase: "totales" }, [
+      el("div", null, [el("span", { texto: "Envío" }), el("span", { texto: envio === 0 ? "Gratis" : euros(envio) })]),
+      el("div", { clase: "total-final" }, [el("span", { texto: "Total" }), el("strong", { texto: euros(total) })])
+    ]));
+    var error = el("p", { clase: "aviso", role: "alert" });
+    var boton = el("button", { clase: "boton boton-principal ancho boton-pagar", type: "button", texto: "Pagar " + euros(total) });
+    boton.addEventListener("click", function () { pagar(boton, error); });
+    caja.appendChild(error);
+    caja.appendChild(boton);
+    caja.appendChild(el("p", { clase: "pago-seguro", texto: "Tarjeta, Apple Pay, Google Pay o Bizum. Pago seguro con Stripe: nunca vemos los datos de tu tarjeta." }));
+    return caja;
+  }
+  function pagar(boton, error) {
+    if (!CFG.api) return;
+    boton.disabled = true; var t = boton.textContent; boton.textContent = "Abriendo el pago seguro…"; error.textContent = "";
+    var items = cesta.map(function (l) { var p = producto(l.id), f = fotosDe(p)[0]; return { id: l.id, cantidad: l.cantidad, nombre: p.nombre, foto: f ? new URL(f, location.href).href : "" }; });
+    fetch(CFG.api, { method: "POST", body: JSON.stringify({ accion: "pagar", items: items, zona: pagoSel.zona, metodo: pagoSel.metodo }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.url) { try { sessionStorage.setItem("labki-pago", "1"); } catch (e) { /* nada */ } location.href = j.url; return; }
+        throw new Error((j && j.error) || "No se ha podido abrir el pago.");
+      })
+      .catch(function (e) { error.textContent = e.message || "No se ha podido abrir el pago. Inténtalo de nuevo."; boton.disabled = false; boton.textContent = t; cargarDirecto(); });
+  }
+  function cargarDirecto() {
+    if (!CFG.api || !window.fetch) return;
+    fetch(CFG.api + "?accion=tienda").then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok) return;
+      DIRECTO = j;
+      Object.keys(j.productos || {}).forEach(function (id) { var p = producto(id); if (p && directo(p)) p.precio = j.productos[id].precio; });
+      pintarRejilla(); pintarFilas();
+      if ($("cesta").open && paso === "lista") pintarCesta();
+      if ($("ficha").open && fichaActual && directo(fichaActual)) abrirFicha(fichaActual.id);
+      document.querySelectorAll("[data-cfg=envio-gratis]").forEach(function (n) { var g = envios().gratisDesde; n.textContent = g ? "Envío gratis desde " + euros(g) + " en península" : "Envío a toda España"; });
+    }).catch(function () { /* sin conexión con el panel: la tienda funciona igual por mensaje */ });
   }
 
   function campo(id, etiqueta, tipo, valor, extra) {
@@ -389,7 +487,8 @@
       input.addEventListener("change", function () { datos.entrega = valor; $("bloque-direccion").hidden = valor !== "envio"; });
       return el("label", { clase: "opcion" }, [input, el("span", null, [el("strong", { texto: titulo }), el("br"), detalle])]);
     };
-    var textoEnvio = (e.texto || "Envío") + " · " + euros(e.precio || 0) + (e.gratisDesde ? " (gratis desde " + euros(e.gratisDesde) + ")" : "");
+    var ce = costeEnvio("correos", "peninsula");
+    var textoEnvio = (e.texto || "Envío") + " · " + (ce === 0 ? "gratis" : ce == null ? "te decimos el precio" : euros(ce) + " en península") + (envios().gratisDesde ? " (gratis desde " + euros(envios().gratisDesde) + ")" : "") + ". A islas te confirmamos el precio.";
     opciones.appendChild(opcion("envio", "Envío a casa", textoEnvio));
     if (r.activa) opciones.appendChild(opcion("recogida", "Recogida en mano", r.texto || "Gratis"));
     form.appendChild(el("div", { clase: "campo" }, [el("span", { clase: "grupo-titulo", texto: "Entrega" }), opciones]));
@@ -529,7 +628,7 @@
     if (CFG.plazo && $("faq-plazo")) $("faq-plazo").textContent = CFG.plazo + ". Si lo necesitas para una fecha, dínoslo en las notas.";
     document.querySelectorAll("[data-cfg]").forEach(function (n) {
       var k = n.getAttribute("data-cfg"), e = CFG.envio || {};
-      if (k === "envio-gratis") n.textContent = e.gratisDesde ? "Envío gratis desde " + euros(e.gratisDesde) : (e.texto || "Envío a toda España");
+      if (k === "envio-gratis") n.textContent = e.gratisDesde ? "Envío gratis desde " + euros(e.gratisDesde) + " en península" : "Envío a toda España";
       if (k === "plazo") n.textContent = CFG.plazo || "";
       if (k === "pago") n.textContent = CFG.pago ? "Pago: " + CFG.pago.split(" cuando")[0] : "";
     });
@@ -540,8 +639,7 @@
     pintarFiltros();
     pintarRejilla();
     pintarCategorias();
-    pintarFila("fila-navidad", TEMP && EN_TEMP ? ordenar(PRODUCTOS.filter(function (p) { return p.temporada === TEMP.id; })) : []);
-    pintarFila("fila-favoritos", ordenar(PRODUCTOS.filter(function (p) { return !TEMP || p.temporada !== TEMP.id; })).slice(0, 10));
+    pintarFilas();
     if (PAGINA === "navidad" && $("fuera-temporada")) $("fuera-temporada").hidden = EN_TEMP;
     var buscar = $("buscar");
     if (buscar) {
@@ -573,6 +671,9 @@
     // Enlace directo a un producto: tienda/#p=llavero-nombre
     var mp = location.hash.match(/^#p=([\w-]+)/);
     if (mp && producto(mp[1])) abrirFicha(mp[1]);
+    if (location.hash === "#cesta") { pintarCesta(); $("cesta").showModal(); }
+    window.addEventListener("hashchange", function () { var h = location.hash.match(/^#p=([\w-]+)/); if (h && producto(h[1])) abrirFicha(h[1]); });
+    cargarDirecto();
     if (m && PAGINA === "inicio") setTimeout(function () { var cat = $("catalogo"); if (cat) cat.scrollIntoView({ block: "start" }); }, 50);
   }
   iniciar();
