@@ -12,11 +12,23 @@ window.LABKI_CONFIG = {
   // Vuestra tienda de Vinted (botón «También en Vinted» en los productos que lo tienen)
   vinted: "https://www.vinted.es/brand/16168733-labki",
 
-  // Envío (EJEMPLO, poned vuestro precio real)
+  // Servidor del panel: stock, precios de envío y pago con tarjeta/Bizum (Stripe)
+  api: "https://script.google.com/macros/s/AKfycbzPKzp_tQbaAZLV3tVxoNOFmYxNv1-4RpSIu1TtaPxBgo9kqBdOw-kB8va0i2HlgxZW/exec",
+
+  // Envío. Las tarifas de verdad se cambian en el panel (Ajustes → Envíos de la tienda);
+  // estas solo se usan si el panel no responde. Precios de Correos 2026 con IVA.
   envio: {
-    precio: 4.5,          // € por pedido
-    gratisDesde: 30,      // € — pon 0 para no ofrecer envío gratis
-    texto: "Envío por correo certificado",
+    gratisDesde: 40,      // € — envío gratis en península a partir de este importe
+    texto: "Correos a domicilio",
+  },
+  envios: {
+    gratisDesde: 40, gratisZonas: ["peninsula"], embalaje: 80, pesoDefecto: 200, recogida: true,
+    metodos: [
+      { id: "correos", nombre: "Correos a domicilio", zonas: {
+        peninsula: [[250, 6.06], [500, 7.56], [1000, 10.61], [2000, 12.64], [5000, 17.10], [10000, 22.95]],
+        baleares: [[250, 7.72], [500, 10.29], [1000, 14.19], [2000, 16.24], [5000, 21.80], [10000, 34.90]] } },
+      { id: "inpost", nombre: "InPost, recogida en locker", locker: true, zonas: { peninsula: [[1000, 5.28]] } },
+    ],
   },
   recogida: {
     activa: true,
