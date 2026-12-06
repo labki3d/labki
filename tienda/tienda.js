@@ -55,8 +55,26 @@
     return s;
   }
 
+  // Dibujo de Labki para productos que aún no tienen foto
+  var ICONOS = {
+    navidad: "M60 18 L84 54 H70 L92 84 H74 L96 112 H24 L46 84 H28 L50 54 H36 Z M54 112 H66 V126 H54 Z",
+    joyeros: "M60 46 a30 30 0 1 0 0.1 0 Z M60 56 a20 20 0 1 1 -0.1 0 Z M48 22 L60 10 L72 22 L60 40 Z",
+    personalizados: "M22 40 H74 L100 66 L74 92 H22 Z M38 66 a6 6 0 1 0 0.1 0 Z",
+    llaveros: "M60 14 a14 14 0 1 0 0.1 0 Z M60 22 a6 6 0 1 1 -0.1 0 Z M36 42 H84 a10 10 0 0 1 10 10 V104 a10 10 0 0 1 -10 10 H36 a10 10 0 0 1 -10 -10 V52 a10 10 0 0 1 10 -10 Z"
+  };
+  function dibujoReserva(p) {
+    var s = svg("svg", { viewBox: "0 0 120 140", role: "img", "aria-label": p.nombre, class: "dibujo-reserva" });
+    s.appendChild(svg("path", { d: ICONOS[p.categoria] || ICONOS.llaveros, fill: "#45357F", "fill-rule": "evenodd" }));
+    s.appendChild(svg("path", { d: "M100 4 Q100 16 112 16 Q100 16 100 28 Q100 16 88 16 Q100 16 100 4 Z", fill: "#4F84CB" }));
+    return s;
+  }
   function imagenProducto(p, texto, base, relieve) {
     if (p.imagen === "nombre") return vistaNombre(texto || (p.texto && p.texto.ejemplo), base, relieve);
+    if (p.imagen === "foto") {
+      var img = el("img", { src: "img/fotos/" + p.id + ".jpg", alt: p.nombre, loading: "lazy", clase: "foto" });
+      img.addEventListener("error", function () { if (img.parentNode) img.parentNode.replaceChild(dibujoReserva(p), img); });
+      return img;
+    }
     return el("img", { src: p.imagen, alt: p.nombre, loading: "lazy" });
   }
 
@@ -107,7 +125,7 @@
               el("p", { clase: "precio", texto: euros(p.precio) }),
               p.agotado
                 ? el("span", { clase: "insignia", texto: "Agotado" })
-                : el("button", { clase: "boton boton-principal boton-pequeno", type: "button", texto: p.texto || p.colores ? "Personalizar" : "Añadir", onclick: abrir })
+                : el("button", { clase: "boton boton-principal boton-pequeno", type: "button", texto: p.texto || p.colores || p.variantes ? "Personalizar" : "Ver", onclick: abrir })
             ])
           ])
         ]));
@@ -162,10 +180,18 @@
         el("small", { texto: "Máximo " + p.texto.max + " caracteres. Respetamos mayúsculas y tildes." })
       ]));
     }
+    if (p.variantes) {
+      var sel = el("select", { id: "campo-variante" });
+      p.variantes.opciones.forEach(function (o) { sel.appendChild(el("option", { value: o, texto: o })); });
+      opciones.appendChild(el("div", { clase: "campo" }, [el("label", { for: "campo-variante", texto: p.variantes.etiqueta }), sel]));
+    }
     if (p.colores) {
       opciones.appendChild(grupoColores("base", "Color de la base", "indigo", actualizar));
       opciones.appendChild(grupoColores("relieve", "Color del relieve", "mantequilla", actualizar));
     }
+    var vinted = $("ficha-vinted");
+    vinted.hidden = !(p.vinted && CFG.vinted);
+    if (CFG.vinted) vinted.href = CFG.vinted;
     actualizar();
     $("ficha").showModal();
   }
@@ -178,8 +204,9 @@
       $("ficha-aviso").textContent = "Escribe exactamente 5 nombres separados por comas."; $("campo-texto").focus(); return;
     }
     var cantidad = Math.min(50, Math.max(1, parseInt($("ficha-cantidad").value, 10) || 1));
-    var linea = { id: p.id, texto: texto, base: p.colores ? valorRadio("base") : null, relieve: p.colores ? valorRadio("relieve") : null, cantidad: cantidad };
-    var igual = cesta.find(function (l) { return l.id === linea.id && l.texto === linea.texto && l.base === linea.base && l.relieve === linea.relieve; });
+    var variante = $("campo-variante") ? $("campo-variante").value : "";
+    var linea = { id: p.id, texto: texto, variante: variante, base: p.colores ? valorRadio("base") : null, relieve: p.colores ? valorRadio("relieve") : null, cantidad: cantidad };
+    var igual = cesta.find(function (l) { return l.id === linea.id && l.texto === linea.texto && (l.variante || "") === linea.variante && l.base === linea.base && l.relieve === linea.relieve; });
     if (igual) igual.cantidad = Math.min(50, igual.cantidad + cantidad); else cesta.push(linea);
     guardar();
     $("ficha").close();
@@ -193,6 +220,7 @@
 
   function descripcionLinea(l) {
     var partes = [];
+    if (l.variante) partes.push(l.variante);
     if (l.texto) partes.push("«" + l.texto + "»");
     if (l.base) partes.push("base " + color(l.base).nombre.toLowerCase() + ", relieve " + color(l.relieve).nombre.toLowerCase());
     return partes.join(" · ");
@@ -305,12 +333,13 @@
     var codigo = codigoPedido();
     var lineas = cesta.map(function (l) {
       var p = producto(l.id);
-      return { id: p.id, n: p.nombre, q: l.cantidad, p: p.precio, t: l.texto || "", b: l.base ? color(l.base).nombre : "", r: l.relieve ? color(l.relieve).nombre : "" };
+      return { id: p.id, n: p.nombre, q: l.cantidad, p: p.precio, t: l.texto || "", v: l.variante || "", b: l.base ? color(l.base).nombre : "", r: l.relieve ? color(l.relieve).nombre : "" };
     });
     var datosPanel = { v: 1, c: codigo, f: new Date().toISOString(), n: datos.nombre, k: datos.contacto, e: datos.entrega, d: datos.entrega === "envio" ? datos.direccion : "", o: datos.notas, i: lineas, s: sub, x: envio, T: sub + envio };
     var texto = "¡Hola, Labki! Quiero hacer este pedido:\n\n";
     lineas.forEach(function (l) {
       texto += "• " + l.q + " × " + l.n + " — " + euros(l.p * l.q) + "\n";
+      if (l.v) texto += "   Modelo: " + l.v + "\n";
       if (l.t) texto += "   Texto: " + l.t + "\n";
       if (l.b) texto += "   Colores: base " + l.b.toLowerCase() + ", relieve " + l.r.toLowerCase() + "\n";
     });

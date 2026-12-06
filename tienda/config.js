@@ -9,6 +9,8 @@ window.LABKI_CONFIG = {
   email: "",
   // Instagram (siempre activo): el pedido se copia y se abre el chat.
   instagram: "labki_3d",
+  // Vuestra tienda de Vinted (botón «También en Vinted» en los productos que lo tienen)
+  vinted: "https://www.vinted.es/brand/16168733-labki",
 
   // Envío (EJEMPLO, poned vuestro precio real)
   envio: {

@@ -111,6 +111,7 @@ body {
 .enlace:nth-child(2) { animation-delay: 0.14s; }
 .enlace:nth-child(3) { animation-delay: 0.20s; }
 .enlace:nth-child(4) { animation-delay: 0.26s; }
+.enlace:nth-child(5) { animation-delay: 0.32s; }
 
 .enlace:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--indigo); }
 .enlace:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--indigo); }

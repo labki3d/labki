@@ -109,6 +109,9 @@ button { font: inherit; }
 .tarjeta:hover { transform: translateY(-3px); box-shadow: 0 7px 0 var(--indigo); }
 .tarjeta-imagen { aspect-ratio: 1 / 0.82; background: var(--crema); display: grid; place-items: center; padding: 22px; border: 0; cursor: pointer; width: 100%; }
 .tarjeta-imagen img, .tarjeta-imagen svg { max-height: 100%; width: auto; max-width: 92%; }
+.tarjeta-imagen img.foto { width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: 14px; }
+.dibujo-reserva { height: 58%; width: auto; }
+.ficha-imagen img.foto { max-height: 420px; border-radius: 18px; object-fit: cover; }
 .tarjeta-cuerpo { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .tarjeta h3 { font-size: 23px; }
 .tarjeta .resumen { margin: 0; font-size: 15px; color: var(--suave); flex: 1; }
@@ -225,6 +228,14 @@ dialog::backdrop { background: rgba(31, 26, 51, 0.55); }
   .portada { padding: 36px 0 64px; }
   .kifu { bottom: -64px; }
   .sello { width: min(100%, 270px); }
+  .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tarjeta-imagen { padding: 12px; }
+  .tarjeta-cuerpo { padding: 12px; gap: 4px; }
+  .tarjeta h3 { font-size: 17px; }
+  .tarjeta .resumen { display: none; }
+  .tarjeta-pie { flex-direction: column; align-items: stretch; gap: 8px; }
+  .tarjeta .boton-pequeno { width: 100%; }
+  .insignia { font-size: 10px; padding: 2px 8px; }
   .cesta { border-radius: 0; border-left: 0; }
 }
 

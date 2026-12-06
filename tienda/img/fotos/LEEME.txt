@@ -1,0 +1,11 @@
+FOTOS DE LOS PRODUCTOS
+Guardad aquí la foto de cada producto en .jpg con el mismo nombre que su id
+de productos.js. Mientras no haya foto, la tienda muestra un dibujo de Labki.
+
+Ejemplos:
+  belen-iluminado.jpg
+  porta-anillos.jpg
+  adorno-nombre.jpg
+
+Mejor cuadradas (por ejemplo 1200 × 1200) y de menos de 300 KB.
+Podéis usar las mismas fotos que tenéis en Vinted.
