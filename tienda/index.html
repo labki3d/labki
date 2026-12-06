@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#45357F">
+<title>Tienda Labki · Llaveros y piezas impresas en 3D</title>
+<meta name="description" content="Llaveros personalizados, QR y piezas impresas en 3D, diseñadas y terminadas a mano por Labki, laboratorio creativo.">
+<meta property="og:title" content="Tienda Labki · Ideas que se pueden tocar">
+<meta property="og:description" content="Llaveros con tu nombre, llaveros QR y encargos a medida impresos en 3D.">
+<meta property="og:image" content="https://labki3d.github.io/labki/assets/labki-icono-512.png">
+<link rel="icon" type="image/svg+xml" href="../assets/labki-isotipo.svg">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&display=swap">
+<link rel="stylesheet" href="tienda.css">
+</head>
+<body>
+
+<a class="saltar" href="#catalogo">Saltar al catálogo</a>
+
+<header class="cabecera">
+  <div class="contenedor cabecera-fila">
+    <a class="marca" href="./" aria-label="Labki, inicio de la tienda">
+      <img src="../assets/labki-logotipo.svg" alt="Labki" width="120" height="42">
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#a-medida">A medida</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <button class="boton-cesta" id="abrir-cesta" type="button" aria-label="Abrir la cesta">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.2 10.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 9Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>
+      <span>Cesta</span>
+      <span class="contador" id="contador-cesta" aria-live="polite">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <section class="portada">
+    <div class="contenedor portada-fila">
+      <div class="portada-texto">
+        <p class="etiqueta">Laboratorio creativo de impresión 3D</p>
+        <h1>Ideas que se pueden tocar</h1>
+        <p class="entradilla">Llaveros con tu nombre, QR que abren tu mundo y piezas a medida. Diseñadas por nosotros, impresas capa a capa y terminadas a mano.</p>
+        <div class="acciones">
+          <a class="boton boton-principal" href="#catalogo">Ver el catálogo</a>
+          <a class="boton boton-secundario" href="#a-medida">Pedir algo a medida</a>
+        </div>
+        <ul class="ventajas">
+          <li><span class="chispa-mini" aria-hidden="true"></span>Personalizado para ti</li>
+          <li><span class="chispa-mini" aria-hidden="true"></span>Hecho a mano, pieza a pieza</li>
+          <li><span class="chispa-mini" aria-hidden="true"></span>Pago fácil con Bizum</li>
+        </ul>
+      </div>
+      <div class="portada-imagen">
+        <svg class="sello" viewBox="0 0 500 500" role="img" aria-label="Labki, laboratorio creativo. Ideas que se pueden tocar">
+      <defs>
+        <path id="arco-sup" d="M 72,250 A 178,178 0 0 1 428,250" fill="none"/>
+        <path id="arco-inf" d="M 56,250 A 194,194 0 0 0 444,250" fill="none"/>
+        <mask id="capas" maskUnits="userSpaceOnUse" x="-60" y="-900" width="2500" height="1000">
+          <rect x="-60" y="-900" width="2500" height="1000" fill="#fff"/>
+          <rect x="-60" y="-250" width="2500" height="26" fill="#000"/>
+          <rect x="-60" y="-190" width="2500" height="26" fill="#000"/>
+          <rect x="-60" y="-130" width="2500" height="26" fill="#000"/>
+          <rect x="-60" y="-70" width="2500" height="26" fill="#000"/>
+        </mask>
+      </defs>
+      <path class="sello-borde" d="M497.0,250.0 L496.4,256.5 L494.6,262.8 L491.9,269.0 L488.5,275.1 L484.9,280.9 L481.4,286.7 L478.4,292.3 L476.1,298.1 L474.7,303.9 L474.2,310.1 L474.3,316.4 L475.0,323.1 L475.7,329.9 L476.2,336.8 L476.0,343.6 L475.0,350.2 L472.9,356.3 L469.7,362.0 L465.5,367.0 L460.4,371.5 L454.8,375.5 L449.0,379.3 L443.4,382.9 L438.1,386.7 L433.5,390.8 L429.6,395.4 L426.3,400.6 L423.6,406.3 L421.3,412.5 L419.0,419.0 L416.5,425.4 L413.5,431.6 L409.8,437.2 L405.4,441.9 L400.2,445.7 L394.3,448.6 L387.8,450.6 L381.1,451.8 L374.2,452.7 L367.5,453.5 L361.1,454.6 L355.0,456.2 L349.5,458.5 L344.2,461.7 L339.3,465.6 L334.5,470.1 L329.6,474.9 L324.6,479.7 L319.3,484.0 L313.7,487.5 L307.6,490.1 L301.3,491.4 L294.8,491.6 L288.1,490.7 L281.5,489.0 L274.9,486.9 L268.5,484.6 L262.2,482.7 L256.1,481.5 L250.0,481.0 L243.9,481.5 L237.8,482.7 L231.5,484.6 L225.1,486.9 L218.5,489.0 L211.9,490.7 L205.2,491.6 L198.7,491.4 L192.4,490.1 L186.3,487.5 L180.7,484.0 L175.4,479.7 L170.4,474.9 L165.5,470.1 L160.7,465.6 L155.8,461.7 L150.5,458.5 L145.0,456.2 L138.9,454.6 L132.5,453.5 L125.8,452.7 L118.9,451.8 L112.2,450.6 L105.7,448.6 L99.8,445.7 L94.6,441.9 L90.2,437.2 L86.5,431.6 L83.5,425.4 L81.0,419.0 L78.7,412.5 L76.4,406.3 L73.7,400.6 L70.4,395.4 L66.5,390.8 L61.9,386.7 L56.6,382.9 L51.0,379.3 L45.2,375.5 L39.6,371.5 L34.5,367.0 L30.3,362.0 L27.1,356.3 L25.0,350.2 L24.0,343.6 L23.8,336.8 L24.3,329.9 L25.0,323.1 L25.7,316.4 L25.8,310.1 L25.3,303.9 L23.9,298.1 L21.6,292.3 L18.6,286.7 L15.1,280.9 L11.5,275.1 L8.1,269.0 L5.4,262.8 L3.6,256.5 L3.0,250.0 L3.6,243.5 L5.4,237.2 L8.1,231.0 L11.5,224.9 L15.1,219.1 L18.6,213.3 L21.6,207.7 L23.9,201.9 L25.3,196.1 L25.8,189.9 L25.7,183.6 L25.0,176.9 L24.3,170.1 L23.8,163.2 L24.0,156.4 L25.0,149.8 L27.1,143.7 L30.3,138.0 L34.5,133.0 L39.6,128.5 L45.2,124.5 L51.0,120.7 L56.6,117.1 L61.9,113.3 L66.5,109.2 L70.4,104.6 L73.7,99.4 L76.4,93.7 L78.7,87.5 L81.0,81.0 L83.5,74.6 L86.5,68.4 L90.2,62.8 L94.6,58.1 L99.8,54.3 L105.7,51.4 L112.2,49.4 L118.9,48.2 L125.8,47.3 L132.5,46.5 L138.9,45.4 L145.0,43.8 L150.5,41.5 L155.8,38.3 L160.7,34.4 L165.5,29.9 L170.4,25.1 L175.4,20.3 L180.7,16.0 L186.3,12.5 L192.4,9.9 L198.7,8.6 L205.2,8.4 L211.9,9.3 L218.5,11.0 L225.1,13.1 L231.5,15.4 L237.8,17.3 L243.9,18.5 L250.0,19.0 L256.1,18.5 L262.2,17.3 L268.5,15.4 L274.9,13.1 L281.5,11.0 L288.1,9.3 L294.8,8.4 L301.3,8.6 L307.6,9.9 L313.7,12.5 L319.3,16.0 L324.6,20.3 L329.6,25.1 L334.5,29.9 L339.3,34.4 L344.2,38.3 L349.5,41.5 L355.0,43.8 L361.1,45.4 L367.5,46.5 L374.2,47.3 L381.1,48.2 L387.8,49.4 L394.3,51.4 L400.2,54.3 L405.4,58.1 L409.8,62.8 L413.5,68.4 L416.5,74.6 L419.0,81.0 L421.3,87.5 L423.6,93.7 L426.3,99.4 L429.6,104.6 L433.5,109.2 L438.1,113.3 L443.4,117.1 L449.0,120.7 L454.8,124.5 L460.4,128.5 L465.5,133.0 L469.7,138.0 L472.9,143.7 L475.0,149.8 L476.0,156.4 L476.2,163.2 L475.7,170.1 L475.0,176.9 L474.3,183.6 L474.2,189.9 L474.7,196.1 L476.1,201.9 L478.4,207.7 L481.4,213.3 L484.9,219.1 L488.5,224.9 L491.9,231.0 L494.6,237.2 L496.4,243.5 L497.0,250.0Z"/>
+      <circle class="sello-fondo" cx="250" cy="250" r="220"/>
+      <circle class="sello-linea" cx="250" cy="250" r="206"/>
+      <text class="arco arco-mayus"><textPath href="#arco-sup" startOffset="50%">LABORATORIO CREATIVO</textPath></text>
+      <text class="arco arco-cursiva"><textPath href="#arco-inf" startOffset="50%">ideas que se pueden tocar</textPath></text>
+      <circle class="punto" cx="64" cy="250" r="4.5"/>
+      <circle class="punto" cx="436" cy="250" r="4.5"/>
+      <g transform="translate(97 301) scale(0.13)">
+        <path class="letras" d="M222 -182C210 -313 215 -469 239 -602C245 -632 232 -644 202 -644H92C62 -644 52 -632 47 -602C22 -450 19 -273 36 -65C39 -28 54 -12 93 -8C157 -1 206 2 249 2C296 2 337 -2 387 -8C421 -12 435 -28 435 -65V-138C435 -174 419 -191 385 -191C378 -191 370 -191 361 -189C310 -180 270 -179 222 -182Z M518 -235C528 -232 540 -239 534 -249C505 -298 561 -346 649 -348C688 -349 714 -335 714 -311C714 -234 455 -236 455 -92C455 -32 501 10 573 10C684 10 756 -91 760 -223H770C773 -135 740 -90 730 -44C724 -15 734 0 764 0H867C897 0 909 -14 914 -44C925 -110 929 -177 926 -243C918 -414 830 -510 683 -510C542 -510 456 -421 456 -331C456 -282 481 -244 518 -235ZM729 -302H739C742 -262 749 -130 695 -130C682 -130 669 -137 669 -162C669 -209 717 -226 729 -302Z M1169 -221C1169 -300 1192 -344 1226 -344C1259 -344 1278 -304 1278 -234C1278 -160 1257 -114 1222 -114C1187 -114 1169 -162 1169 -221ZM1147 -254H1137C1135 -372 1146 -513 1173 -649C1180 -683 1161 -700 1129 -700H1036C1006 -700 991 -685 988 -655C966 -454 960 -246 978 -45C981 -15 993 0 1023 0H1114C1139 0 1179 -1 1179 -21C1179 -40 1140 -47 1137 -188H1147C1162 -64 1197 10 1290 10C1396 10 1463 -88 1463 -273C1463 -429 1415 -510 1321 -510C1225 -510 1168 -426 1147 -254Z M1825 -272C1739 -272 1682 -211 1669 -109H1659C1672 -217 1684 -306 1763 -306L1833 -304C1953 -304 1962 -397 1957 -474C1956 -491 1944 -560 1918 -560C1912 -560 1907 -553 1910 -538C1916 -508 1907 -495 1885 -495C1870 -495 1857 -500 1831 -500C1744 -500 1677 -443 1657 -234H1647C1649 -372 1672 -513 1698 -650C1704 -684 1686 -700 1654 -700H1559C1529 -700 1517 -686 1514 -656C1492 -435 1486 -230 1504 -45C1507 -15 1519 0 1549 0H1649C1681 0 1685 -12 1683 -34C1679 -73 1679 -162 1734 -162C1775 -162 1780 -111 1759 -52C1746 -15 1753 0 1785 0H1893C1923 0 1930 -6 1938 -35C1977 -177 1932 -272 1825 -272Z M2179 -45V-445C2179 -475 2164 -490 2134 -490H2039C2009 -490 1994 -475 1994 -445V-45C1994 -15 2009 0 2039 0H2134C2164 0 2179 -15 2179 -45Z" mask="url(#capas)"/>
+        <path class="chispa" d="M2086,-785 Q2086,-650 2221,-650 Q2086,-650 2086,-515 Q2086,-650 1951,-650 Q2086,-650 2086,-785Z"/>
+        <path class="chispa" d="M2278,-525 Q2278,-470 2333,-470 Q2278,-470 2278,-415 Q2278,-470 2223,-470 Q2278,-470 2278,-525Z"/>
+      </g>
+      <text class="arroba" x="250" y="336">@labki_3d</text>
+    </svg>
+        <img class="kifu" src="../assets/kifu-saludando.webp" alt="Kifu, la mascota de Labki, saludando" width="560" height="600">
+      </div>
+    </div>
+    <div class="capas-borde" aria-hidden="true"><span></span><span></span><span></span></div>
+  </section>
+
+  <section class="seccion" id="catalogo" aria-labelledby="titulo-catalogo">
+    <div class="contenedor">
+      <div class="seccion-cabecera">
+        <h2 id="titulo-catalogo">Catálogo</h2>
+        <div class="filtros" role="tablist" aria-label="Filtrar por categoría" id="filtros"></div>
+      </div>
+      <div class="rejilla" id="rejilla"></div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-indigo" id="a-medida" aria-labelledby="titulo-medida">
+    <div class="contenedor medida-fila">
+      <div>
+        <p class="etiqueta etiqueta-clara">Encargos a medida</p>
+        <h2 id="titulo-medida">¿Tienes una idea? La imprimimos.</h2>
+        <p class="texto-claro">Un regalo para un evento, la pieza que se rompió, una figura, un detalle para tu negocio… Cuéntanos qué tienes en la cabeza y te decimos cómo hacerlo y cuánto cuesta, sin compromiso.</p>
+        <div class="acciones">
+          <a class="boton boton-mantequilla" id="boton-encargo" href="https://ig.me/m/labki_3d" target="_blank" rel="noopener noreferrer">Contar mi idea</a>
+        </div>
+      </div>
+      <ol class="pasos-medida">
+        <li><strong>Nos cuentas tu idea</strong><span>Con una foto, un dibujo o unas medidas.</span></li>
+        <li><strong>Te enviamos el diseño y el precio</strong><span>Lo ajustamos hasta que te guste.</span></li>
+        <li><strong>Lo imprimimos y te lo enviamos</strong><span>Capa a capa, revisado a mano.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion" id="como-funciona" aria-labelledby="titulo-como">
+    <div class="contenedor">
+      <h2 id="titulo-como">Cómo funciona un pedido</h2>
+      <ol class="pasos">
+        <li><span class="numero">1</span><strong>Eliges y personalizas</strong><span>Nombre, colores y cantidad. Ves cómo queda antes de pedir.</span></li>
+        <li><span class="numero">2</span><strong>Nos envías el pedido</strong><span>Por mensaje, con un resumen ya preparado y su código.</span></li>
+        <li><span class="numero">3</span><strong>Confirmamos y pagas</strong><span id="paso-pago">Te respondemos para confirmar y te pasamos los datos de pago.</span></li>
+        <li><span class="numero">4</span><strong>Imprimimos y enviamos</strong><span id="paso-plazo">Cada pieza se imprime y se revisa a mano.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion seccion-crema" id="preguntas" aria-labelledby="titulo-preguntas">
+    <div class="contenedor estrecho">
+      <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+      <details>
+        <summary>¿De qué material están hechas las piezas?</summary>
+        <p>De PLA, un plástico de origen vegetal muy usado en impresión 3D. Es ligero y resistente para el uso diario.</p>
+      </details>
+      <details>
+        <summary>¿Cómo las cuido?</summary>
+        <p>Evita el calor fuerte (sol directo o el coche en verano), porque el plástico puede deformarse. Para limpiarlas, un paño húmedo y sin disolventes.</p>
+      </details>
+      <details>
+        <summary>¿Puedo pedir un color que no aparece?</summary>
+        <p>Escríbenos: si tenemos ese filamento o lo podemos conseguir, lo hacemos.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto tarda mi pedido?</summary>
+        <p id="faq-plazo">Depende de la cantidad y de lo personalizado que sea. Te damos una fecha al confirmar.</p>
+      </details>
+      <details>
+        <summary>¿Por qué el pedido se envía por mensaje?</summary>
+        <p>Somos un laboratorio pequeño: preferimos confirmar cada pedido contigo antes de imprimir, para que salga exactamente como lo quieres.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie-fila">
+    <div>
+      <img src="../assets/labki-isotipo.svg" alt="" width="44" height="44">
+      <p class="pie-lema">Ideas que se pueden tocar.</p>
+    </div>
+    <nav aria-label="Redes y enlaces">
+      <a href="../">Todos nuestros enlaces</a>
+      <a href="https://www.instagram.com/labki_3d/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.tiktok.com/@labki_3d" target="_blank" rel="noopener noreferrer">TikTok</a>
+    </nav>
+  </div>
+  <div class="contenedor pie-legal">© <span id="anio"></span> Labki · Hecho capa a capa en nuestro pequeño laboratorio.</div>
+</footer>
+
+<!-- Ficha de producto -->
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-titulo">
+  <form method="dialog" class="cerrar-fila"><button class="cerrar" aria-label="Cerrar">×</button></form>
+  <div class="ficha-cuerpo">
+    <div class="ficha-imagen" id="ficha-imagen"></div>
+    <div class="ficha-datos">
+      <h2 id="ficha-titulo"></h2>
+      <p class="precio" id="ficha-precio"></p>
+      <p id="ficha-descripcion"></p>
+      <ul class="detalles" id="ficha-detalles"></ul>
+      <div id="ficha-opciones"></div>
+      <div class="cantidad-fila">
+        <label for="ficha-cantidad">Cantidad</label>
+        <div class="cantidad">
+          <button type="button" id="menos" aria-label="Una menos">−</button>
+          <input id="ficha-cantidad" type="number" min="1" max="50" value="1" inputmode="numeric">
+          <button type="button" id="mas" aria-label="Una más">+</button>
+        </div>
+      </div>
+      <p class="aviso" id="ficha-aviso" role="alert"></p>
+      <button class="boton boton-principal ancho" id="anadir" type="button">Añadir a la cesta</button>
+      <p class="nota-plazo" id="ficha-plazo"></p>
+    </div>
+  </div>
+</dialog>
+
+<!-- Cesta y pedido -->
+<dialog class="cesta" id="cesta" aria-labelledby="cesta-titulo">
+  <div class="cesta-cabecera">
+    <h2 id="cesta-titulo">Tu cesta</h2>
+    <form method="dialog"><button class="cerrar" aria-label="Cerrar la cesta">×</button></form>
+  </div>
+  <div class="cesta-cuerpo" id="cesta-cuerpo"></div>
+</dialog>
+
+<div class="aviso-flotante" id="aviso-flotante" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="productos.js"></script>
+<script src="tienda.js"></script>
+</body>
+</html>
