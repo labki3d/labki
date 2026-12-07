@@ -429,6 +429,12 @@ button.ti-detalles{cursor:pointer}button.ti-detalles:hover{border-color:#C9A227}
 .nv-bloque h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:17px;margin-bottom:6px}
 .nv-bloque ul{margin:0 0 14px 20px;padding:0;display:grid;gap:6px}
 .aviso-version{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;background:var(--mant);color:var(--indigo);border:2px solid var(--indigo);border-radius:999px;padding:6px 6px 6px 14px;font-weight:700;box-shadow:0 6px 18px rgba(31,26,51,.25);max-width:calc(100% - 24px)}
+/* ---- revisar: cancelaciones dudosas y stock ---- */
+.barra-revisar{background:#FFF8E6;border:2px solid #E0A526;border-radius:16px;padding:12px 16px;margin-bottom:16px;box-shadow:0 3px 0 #D2952A}
+.barra-revisar h3{font-family:"DM Sans",sans-serif;font-weight:700;font-size:18px;color:#7A4A00;margin-bottom:6px}
+.br-item{border-top:1px solid #F0D49A;padding:10px 0}.br-item:first-of-type{border-top:0}
+.br-item p{margin:0 0 8px;font-size:15px}
+.br-acc{display:flex;flex-wrap:wrap;gap:8px}
 </style>
 </head>
 <body class="bloqueado">
@@ -719,7 +725,7 @@ function barraNuevos(){var l=pedidosNuevos();if(!l.length)return null;var nombre
 function vistaCola(c){var act=pedidos.filter(esActivo);var tarde=act.filter(filtroDe("tarde")[1]).length,paraHoy=act.filter(filtroDe("hoy")[1]).length;
  var porCobrar=pedidos.filter(function(p){return!p.pagado&&p.estado!=="cancelado"}).reduce(function(a,p){return a+total(p)},0);
  c.appendChild(el("div",{clase:"cabecera-vista inicio-cab"},[el("div",null,[el("h2",{texto:"Pedidos"}),el("p",{clase:"hoy-fecha",texto:new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long",year:"numeric"})})]),puedoEscribir?el("button",{clase:"btn prim",type:"button",texto:"+ Nuevo pedido",onclick:function(){abrirPedido(null,true)}}):null]));
- var bn=barraNuevos();if(bn)c.appendChild(bn);
+ var bn=barraNuevos();if(bn)c.appendChild(bn);var br=barraRevisar();if(br)c.appendChild(br);
  var fs=filtroDe(filtroInicio),q=buscaInicio,porPrioridad=fs[1]===esActivo;
  var l=pedidos.filter(fs[1]).filter(function(p){return coincide(p,q)});
  var chips=[["activos","Por hacer"],["tarde","Retrasados"],["sincobrar","Sin cobrar"],["enviado","Enviados"],["entregado","Entregados"],["cancelado","Cancelados"],["todos","Todos"]];
@@ -803,23 +809,58 @@ function usarStock(p){var l=piezasEnStock(p);if(!l.length)return;var usado=[],to
  var d=Object.assign({},p);delete d._id;d.stockUsado=usado;if(todo&&ACTIVOS.indexOf(d.estado)>=0&&d.estado!=="listo")d.estado="listo";sellos(d,p);d.total=total(d);
  guardarPedido(p._id,d).then(function(){toast(todo?(p.cliente||"Pedido")+": sacado del stock, listo para enviar":"Piezas sacadas del stock; falta hacer el resto")}).catch(errorGuardar)}
 var procesandoStock={};
+// Nada pasa al stock solo: el panel pregunta y vosotros confirmáis (un aviso de Vinted puede venir mal emparejado).
 function revisarStock(previos){if(!db||!puedoEscribir||!cargadas.productos)return;
- pedidos.forEach(function(p){if(p.estado==="listo"&&!p.listoEl&&!procesandoStock["l"+p._id]){procesandoStock["l"+p._id]=1;var d=Object.assign({},p);delete d._id;d.listoEl=new Date().toISOString();guardarPedido(p._id,d).catch(function(){})}});
- pedidos.forEach(function(p){if(p.estado!=="cancelado"||p.stockSumado||p.enviadoEl||procesandoStock[p._id])return;var antes=previos&&previos[p._id];if(!(p.listoEl||antes==="listo"))return;procesandoStock[p._id]=1;pasarAStock(p)})}
-function pasarAStock(p){var ahora=new Date().toISOString(),sumados=[],perso=[],porProd={};
- (p.items||[]).forEach(function(i){if(!i.nombre)return;var n=Number(i.cantidad)||1;if(i.texto){perso.push(n+"× "+i.nombre+" «"+i.texto+"»");return}var pr=productoDe(i.nombre);var k=pr?pr._id:"nuevo:"+norm2(i.nombre);(porProd[k]=porProd[k]||{prod:pr,nombre:i.nombre,precio:i.precio,n:0}).n+=n});
- var d=Object.assign({},p);delete d._id;d.stockSumado=ahora;
- guardarPedido(p._id,d).then(function(){return Promise.all(Object.keys(porProd).map(function(k){var x=porProd[k];sumados.push(x.n+"× "+(x.prod?x.prod.nombre:x.nombre));
-  if(x.prod)return guardarDoc("productos",x.prod,{stock:(Number(x.prod.stock)||0)+x.n});
-  return db.collection("productos").doc().set({nombre:x.nombre,categoria:"Otros",precio:Number(x.precio)||null,foto:null,gramos:null,horas:null,extra:null,stock:x.n,ventaWeb:false,enlace:"",activo:true,notas:"Creado al cancelar el pedido de "+(p.cliente||"un cliente")+" (ya estaba hecho).",creado:ahora,creadoPor:usuarioLocal()})}))})
- .then(function(){if(!sumados.length&&!perso.length)return;var txt=(sumados.length?"Tenéis en stock: "+sumados.join(", ")+".":"")+(perso.length?" Piezas personalizadas guardadas (no se suman al stock de la tienda): "+perso.join(", ")+".":"");
-  avisar("📦 "+(p.cliente||"Pedido")+" cancelado: "+txt.trim());
-  return db.collection("avisos").doc("stock-"+p._id).set({tipo:"stock",titulo:"Pedido cancelado ya hecho: "+(p.cliente||"pedido"),texto:txt.trim(),fecha:ahora,ir:"#vista=productos"})}).catch(function(){delete procesandoStock[p._id]})}
+ pedidos.forEach(function(p){if(procesandoStock["l"+p._id])return;var antes=previos&&previos[p._id];
+  if((p.estado==="listo"||(p.estado==="cancelado"&&antes==="listo"))&&!p.listoEl){procesandoStock["l"+p._id]=1;var d=Object.assign({},p);delete d._id;d.listoEl=new Date().toISOString();guardarPedido(p._id,d).catch(function(){})}})}
+function piezasDe(p){var perso=[],porProd={};(p.items||[]).forEach(function(i){if(!i.nombre)return;var n=Number(i.cantidad)||1;if(i.texto){perso.push(n+"× "+i.nombre+" «"+i.texto+"»");return}var pr=productoDe(i.nombre);var k=pr?pr._id:"nuevo:"+norm2(i.nombre);(porProd[k]=porProd[k]||{prod:pr,nombre:i.nombre,precio:i.precio,n:0}).n+=n});return{perso:perso,lista:Object.keys(porProd).map(function(k){return porProd[k]})}}
+function textoPiezas(p){var x=piezasDe(p);return x.lista.map(function(y){return y.n+"× "+(y.prod?y.prod.nombre:y.nombre)}).concat(x.perso).join(", ")}
+function stockPorDecidir(){return pedidos.filter(function(p){return p.estado==="cancelado"&&p.listoEl&&!p.enviadoEl&&!p.stockSumado&&!p.stockDescartado})}
+function stockAutomatico(){return pedidos.filter(function(p){return p.stockSumado&&!p.stockConfirmado})}
+function pasarAStock(p){var ahora=new Date().toISOString(),x=piezasDe(p),hechas=[];
+ var d=Object.assign({},p);delete d._id;d.stockSumado=ahora;d.stockConfirmado=true;d.stockDescartado=null;
+ guardarPedido(p._id,d).then(function(){return Promise.all(x.lista.map(function(y){
+  if(y.prod){hechas.push({id:y.prod._id,nombre:y.prod.nombre,n:y.n});return guardarDoc("productos",y.prod,{stock:(Number(y.prod.stock)||0)+y.n})}
+  var ref=db.collection("productos").doc();hechas.push({id:ref.id,nombre:y.nombre,n:y.n});
+  return ref.set({nombre:y.nombre,categoria:"Otros",precio:Number(y.precio)||null,foto:null,gramos:null,horas:null,extra:null,stock:y.n,ventaWeb:false,enlace:"",activo:true,notas:"Creado al pasar al stock el pedido cancelado de "+(p.cliente||"un cliente")+".",creado:ahora,creadoPor:usuarioLocal()})}))})
+ .then(function(){var d2=Object.assign({},d);d2.stockPiezas=hechas;return guardarPedido(p._id,d2)})
+ .then(function(){toast("📦 En stock: "+textoPiezas(p))}).catch(errorGuardar)}
+function noPasarAStock(p){var d=Object.assign({},p);delete d._id;d.stockDescartado=new Date().toISOString();guardarPedido(p._id,d).then(function(){toast("Hecho: no se suma nada al stock")}).catch(errorGuardar)}
+function confirmarStock(p){var d=Object.assign({},p);delete d._id;d.stockConfirmado=true;guardarPedido(p._id,d).then(function(){toast("Stock confirmado")}).catch(errorGuardar)}
+// Quita del stock lo que se sumó por un pedido (también lo que sumó sola la versión anterior del panel).
+function deshacerStock(p){var piezas=Array.isArray(p.stockPiezas)&&p.stockPiezas.length?p.stockPiezas:piezasDe(p).lista.filter(function(y){return y.prod}).map(function(y){return{id:y.prod._id,nombre:y.prod.nombre,n:y.n}});
+ piezas.forEach(function(y){var pr=productos.find(function(q){return q._id===y.id})||productos.find(function(q){return norm2(q.nombre)===norm2(y.nombre)});if(pr)guardarDoc("productos",pr,{stock:Math.max(0,(Number(pr.stock)||0)-y.n)})});
+ var d=Object.assign({},p);delete d._id;d.stockSumado=null;d.stockConfirmado=null;d.stockPiezas=null;d.stockDescartado=new Date().toISOString();
+ guardarPedido(p._id,d).then(function(){toast("Quitado del stock: "+textoPiezas(p))}).catch(errorGuardar)}
+
+// ---------- cancelaciones de Vinted dudosas ----------
+// Vinted avisa de una cancelación solo con el nombre del artículo. Si hay más de un pedido de Vinted con ese
+// mismo artículo, no se puede saber cuál es: se pide que lo reviséis en vez de darlo por bueno.
+function claveArticulo(p){return(p.items||[]).map(function(i){return norm2(i.nombre)}).sort().join("|")}
+function cancelacionDudosa(p){if(p.canal!=="Vinted"||p.estado!=="cancelado"||p.cancelacionRevisada)return null;var h=Array.isArray(p.historial)?p.historial:[];var ult=h.length?h[h.length-1]:null;if(!ult||!/cancel|reembols/i.test(ult.texto||""))return null;
+ if(Date.now()-new Date(ult.fecha).getTime()>14*864e5)return null;var k=claveArticulo(p);if(!k)return null;
+ var otros=pedidos.filter(function(q){return q._id!==p._id&&q.canal==="Vinted"&&claveArticulo(q)===k&&Math.abs(new Date(q.creado)-new Date(p.creado))<45*864e5});return otros.length?{aviso:ult,otros:otros}:null}
+function revisionesPendientes(){var l=[];
+ pedidos.forEach(function(p){var c=cancelacionDudosa(p);if(c)l.push({tipo:"dudosa",p:p,c:c})});
+ stockAutomatico().forEach(function(p){l.push({tipo:"auto",p:p})});
+ stockPorDecidir().forEach(function(p){if(!cancelacionDudosa(p))l.push({tipo:"decidir",p:p})});return l}
+function barraRevisar(){var l=revisionesPendientes();if(!l.length)return null;
+ var s=el("section",{clase:"barra-revisar","aria-label":"Pedidos para revisar"},[el("h3",{texto:"⚠️ Revisad "+(l.length===1?"esto":"estas "+l.length+" cosas")+" antes de seguir"})]);
+ l.forEach(function(r){var p=r.p,art=resumenItems(p),fila;
+  if(r.tipo==="dudosa"){fila=[el("p",null,["Vinted avisó de que se ha cancelado un pedido de «",el("b",{texto:(p.items&&p.items[0]&&p.items[0].nombre)||art}),"» (",fechaCorta(r.c.aviso.fecha),") y el panel lo ha puesto en el de ",el("b",{texto:p.cliente||"?"}),". Pero ",el("b",{texto:r.c.otros.map(function(o){return o.cliente}).join(" y ")}),(r.c.otros.length===1?" también compró":" también compraron")," ese artículo, así que puede ser otro. Miradlo en la conversación de Vinted."]),
+   el("div",{clase:"br-acc"},[el("button",{clase:"btn peq",type:"button",texto:"Sí, era el de "+(p.cliente||"este"),onclick:function(){var d=Object.assign({},p);delete d._id;d.cancelacionRevisada=true;guardarPedido(p._id,d).then(function(){toast("Revisado")}).catch(errorGuardar)}}),
+   el("button",{clase:"btn peq prim",type:"button",texto:"No: devolver "+(p.cliente||"este")+" a su estado",onclick:function(){abrirPedido(p);toast("Elige el estado en el que estaba y guarda")}})].concat(r.c.otros.filter(function(o){return o.estado!=="cancelado"}).map(function(o){return el("button",{clase:"btn peq",type:"button",texto:"Abrir el de "+(o.cliente||"otro"),onclick:function(){abrirPedido(o)}})})))]}
+  else if(r.tipo==="auto"){fila=[el("p",null,["La versión anterior del panel pasó sola al stock ",el("b",{texto:textoPiezas(p)})," por el pedido cancelado de ",el("b",{texto:p.cliente||"?"}),". ¿Es correcto?"]),
+   el("div",{clase:"br-acc"},[el("button",{clase:"btn peq",type:"button",texto:"Sí, está bien",onclick:function(){confirmarStock(p)}}),el("button",{clase:"btn peq prim",type:"button",texto:"No, quitarlo del stock",onclick:function(){deshacerStock(p)}})])]}
+  else{fila=[el("p",null,["El pedido de ",el("b",{texto:p.cliente||"?"})," estaba listo y se ha cancelado. ¿Pasáis las piezas al stock? (",el("b",{texto:textoPiezas(p)}),")"]),
+   el("div",{clase:"br-acc"},[el("button",{clase:"btn peq prim",type:"button",texto:"Sí, pasar al stock",onclick:function(){pasarAStock(p)}}),el("button",{clase:"btn peq",type:"button",texto:"No",onclick:function(){noPasarAStock(p)}}),el("button",{clase:"btn peq texto",type:"button",texto:"Abrir pedido",onclick:function(){abrirPedido(p)}})])]}
+  s.appendChild(el("div",{clase:"br-item"},fila))});return s}
 
 // ---------- versión del panel y novedades ----------
 // Al publicar cambios: subir VERSION_PANEL, poner lo nuevo arriba en NOVEDADES y copiar la versión en version.json.
-var VERSION_PANEL="2026-12-07.3";
+var VERSION_PANEL="2026-12-07.4";
 var NOVEDADES=[
+ {v:"2026-12-07.4",titulo:"Arreglo: nada pasa al stock sin preguntar y aviso de cancelaciones dudosas",puntos:["Vinted avisa de las cancelaciones solo con el nombre del artículo. Si dos clientes compraron lo mismo (por ejemplo «Belén navideño»), el panel podía cancelar el pedido equivocado. Ahora, en ese caso, sale arriba «Revisad esto» para que comprobéis en Vinted cuál era.","Si un pedido listo se cancela, el panel pregunta antes de pasar las piezas al stock. Lo que la versión anterior pasó sola al stock sale para confirmarlo o quitarlo."]},
  {v:"2026-12-07.3",titulo:"Información en negrita, stock de pedidos cancelados y avisos de novedades",puntos:["Cada pedido tiene «Información importante» (por ejemplo: «La Virgen de 20 cm»). Sale en negrita en el pedido. Se añade con «+ Añadir información» o al abrir el pedido.","Si un pedido estaba «Listo para enviar» y se cancela, sus piezas pasan solas al stock del producto y os avisa. Cuando entra otro pedido de eso mismo, sale «En stock» con el botón «Usar del stock».","Cada vez que se actualice el panel os saldrá este aviso con lo nuevo."]},
  {v:"2026-12-07.2",titulo:"Inicio por orden de prioridad",puntos:["Primero los marcados con prioridad alta; después el que antes haya que entregar, esté en el estado que esté, hasta que se envía.","Los pedidos nuevos van marcados en rojo con la estrella de Labki."]}];
 function novedadesDe(v){return NOVEDADES.filter(function(n){return!v||n.v>v})}
@@ -925,7 +966,7 @@ $("p-borrar").hidden=!editando||!puedoEscribir;$("p-guardar").hidden=!puedoEscri
 function guardarFormulario(){var cliente=$("p-cliente").value.trim();if(!cliente){$("p-error").textContent="Escribe el nombre del cliente.";return}var items=leerItems();if(!items.length){$("p-error").textContent="Añade al menos un producto.";return}
 var previo=editando?pedidos.find(function(p){return p._id===editando}):null;
 var d={codigo:$("p-codigo").value.trim(),canal:$("p-canal").value,estado:$("p-estado").value,prioridad:$("p-prioridad").value,cliente:cliente,contacto:$("p-contacto").value.trim(),fechaLimite:$("p-limite").value,responsable:$("p-resp").value,items:items,envio:parseFloat($("p-envio").value)||0,entrega:$("p-entrega").value,pagado:$("p-pagado").checked,direccion:$("p-direccion").value.trim(),detalles:$("p-detalles").value.trim(),notas:$("p-notas").value.trim(),transportista:$("p-transp").value,seguimiento:$("p-seguim").value.trim().replace(/\s+/g,"").toUpperCase(),estadoEnvio:$("p-estenvio").value,creado:previo?previo.creado:new Date().toISOString(),creadoPor:previo?previo.creadoPor||"":(miId||"")};
-["enviadoEl","entregadoEl","pagadoEl","gmailId","estadoCambiado","historial","enlaceVinted","listoEl","stockSumado","stockUsado"].forEach(function(k){if(previo&&previo[k]&&d[k]==null)d[k]=previo[k]});sellos(d,previo);d.total=total(d);var id=editando||(d.codigo?d.codigo.replace(/[^\w\-.~:@+]/g,"-").slice(0,60):null)||db.collection("pedidos").doc().id;
+["enviadoEl","entregadoEl","pagadoEl","gmailId","estadoCambiado","historial","enlaceVinted","listoEl","stockSumado","stockUsado","stockConfirmado","stockPiezas","stockDescartado","cancelacionRevisada"].forEach(function(k){if(previo&&previo[k]&&d[k]==null)d[k]=previo[k]});sellos(d,previo);d.total=total(d);var id=editando||(d.codigo?d.codigo.replace(/[^\w\-.~:@+]/g,"-").slice(0,60):null)||db.collection("pedidos").doc().id;
 if(!editando&&pedidos.some(function(p){return p._id===id})){$("p-error").textContent="Ya existe un pedido con el código "+d.codigo+".";return}
 $("p-guardar").disabled=true;guardarPedido(id,d).then(function(){$("d-pedido").close();toast("Pedido guardado")}).catch(function(e){$("p-error").textContent="No se ha podido guardar.";errorGuardar(e)}).then(function(){$("p-guardar").disabled=false})}
 function borrarPedido(){if(!editando)return;if(!confirmar())return;db.collection("pedidos").doc(editando).delete().then(function(){$("d-pedido").close();toast("Pedido borrado")}).catch(errorGuardar)}
