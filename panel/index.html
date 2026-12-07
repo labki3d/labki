@@ -435,6 +435,91 @@ button.ti-detalles{cursor:pointer}button.ti-detalles:hover{border-color:#C9A227}
 .br-item{border-top:1px solid #F0D49A;padding:10px 0}.br-item:first-of-type{border-top:0}
 .br-item p{margin:0 0 8px;font-size:15px}
 .br-acc{display:flex;flex-wrap:wrap;gap:8px}
+/* ===== Capa visual «app» (2026-12-07.6): relieve, botones claros, accesibilidad y pulso en lo urgente ===== */
+:root{--sombra-1:0 1px 2px rgba(31,26,51,.06),0 2px 6px rgba(31,26,51,.06);--sombra-2:0 2px 4px rgba(31,26,51,.06),0 8px 20px rgba(54,41,104,.10);--sombra-3:0 4px 10px rgba(31,26,51,.10),0 18px 40px rgba(54,41,104,.18);--brillo:inset 0 1px 0 rgba(255,255,255,.65);--anillo:0 0 0 3px #fff,0 0 0 6px var(--azul);--fondo-app:#F4F1EA}
+html,body{font-size:16px;background:radial-gradient(1200px 500px at 50% -120px,#ECE7F8 0%,rgba(236,231,248,0) 70%),var(--fondo-app);background-attachment:fixed;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#D9D2F3;color:var(--tinta)}
+:focus-visible{outline:none;box-shadow:var(--anillo)!important;border-radius:12px}
+/* barra superior con relieve */
+.barra{background:linear-gradient(180deg,#5544A0 0%,#45357F 55%,#3A2C70 100%);border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 6px 18px rgba(31,26,51,.25)}
+.barra h1{text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.pestanas{gap:6px;padding-bottom:10px}
+.pestana{border:0;margin:0;border-radius:999px;padding:9px 16px;min-height:42px;color:#DCDFFB;transition:background .15s,color .15s}
+.pestana:hover{background:rgba(255,255,255,.10);color:#fff}
+.pestana[aria-selected=true]{background:linear-gradient(180deg,#FBEFB8,#F3DE84);color:var(--indigo2);box-shadow:0 2px 0 #C9B35A,var(--brillo)}
+.pestana[aria-selected=true] .num{background:rgba(69,53,127,.14);color:var(--indigo2)}
+/* botones: claros, grandes y con volumen */
+.btn{min-height:44px;padding:0 18px;border:1.5px solid #C9C0E6;background:linear-gradient(180deg,#FFFFFF 0%,#F3F0FB 100%);color:var(--indigo2);box-shadow:var(--brillo),0 1px 0 #C9C0E6,0 3px 8px rgba(54,41,104,.12);transition:transform .12s,box-shadow .12s,background .12s;letter-spacing:.01em}
+.btn:hover{background:linear-gradient(180deg,#FFFFFF 0%,#EAE5FA 100%);border-color:#A99DDB;transform:translateY(-1px);box-shadow:var(--brillo),0 2px 0 #B9AEE3,0 6px 14px rgba(54,41,104,.16)}
+.btn:active{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(54,41,104,.18)}
+.btn.prim{background:linear-gradient(180deg,#6352B5 0%,#45357F 100%);border-color:#3A2C70;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 2px 0 #2C2158,0 6px 14px rgba(54,41,104,.30)}
+.btn.prim:hover{background:linear-gradient(180deg,#6E5DC2 0%,#4C3B8C 100%);border-color:#3A2C70}
+.btn.mant{background:linear-gradient(180deg,#FDF1BE 0%,#F2DB79 100%);border-color:#D9C064;color:var(--indigo2);box-shadow:var(--brillo),0 2px 0 #C2A94E,0 5px 12px rgba(138,109,10,.18)}
+.btn.peq{min-height:36px;padding:0 14px;font-size:14px;box-shadow:var(--brillo),0 1px 0 #C9C0E6,0 2px 6px rgba(54,41,104,.10)}
+.btn.prim.peq{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1px 0 #2C2158,0 3px 8px rgba(54,41,104,.25)}
+.btn.texto{background:none!important;border:0;box-shadow:none!important;color:var(--indigo);text-underline-offset:3px}
+.btn[disabled]{opacity:.55;transform:none!important}
+.barra .btn{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.barra .btn:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45)}
+#btn-nuevo,#btn-nuevo,.barra .btn.mant,.barra .btn.prim{background:linear-gradient(180deg,#FDF1BE 0%,#F2DB79 100%);border-color:#F2DB79;color:var(--indigo2);box-shadow:var(--brillo),0 2px 0 #2C2158}
+#btn-nuevo{background:linear-gradient(180deg,#FDF1BE 0%,#F2DB79 100%)!important;color:var(--indigo2)!important}
+/* superficies con relieve */
+.tarjeta,.tarjeta-inicio,.panel,.columna,.kpi,.pipe,.av-item,.nuevo-item,.caja-tabla,.cal-caja,.fil{box-shadow:var(--sombra-1);border-width:1px}
+.tarjeta-inicio{background:linear-gradient(180deg,#fff 0%,#FDFCFA 100%);border:1px solid #E4DED0;border-left:7px solid var(--c);border-radius:18px;transition:transform .15s,box-shadow .15s}
+.tarjeta-inicio:hover{transform:translateY(-2px);box-shadow:var(--sombra-2)}
+.panel,.columna,.caja-tabla{border-radius:18px;border-color:#E4DED0}
+.columna{background:linear-gradient(180deg,#fff,#FBFAF7)}
+.columna .mini{box-shadow:var(--sombra-1);border-radius:14px;transition:transform .12s,box-shadow .12s}
+.columna .mini:hover{transform:translateY(-1px);box-shadow:var(--sombra-2)}
+.kpi{border-radius:18px;border-color:#E4DED0;background:linear-gradient(180deg,#fff 0%,#FAF8F4 100%)}
+.kpi-btn{border-left-width:6px;transition:transform .15s,box-shadow .15s}
+.kpi-btn:hover{transform:translateY(-2px);box-shadow:var(--sombra-2)}
+.kpi-btn.activo{background:linear-gradient(180deg,#fff 0%,var(--ks) 100%);box-shadow:var(--sombra-2),inset 0 -3px 0 var(--k)}
+.pipe{background:linear-gradient(180deg,#fff 0%,var(--cs) 160%);transition:transform .15s,box-shadow .15s}
+.pipe:hover{transform:translateY(-2px);box-shadow:var(--sombra-2)}
+.pipe.activo{box-shadow:var(--sombra-2),inset 0 -3px 0 var(--c)}
+.ti-fecha{box-shadow:var(--brillo),0 2px 6px rgba(31,26,51,.10);border-width:1.5px}
+.ti-fotos .mini-foto,.mini-foto{box-shadow:0 1px 3px rgba(31,26,51,.18)}
+.pill,.chip{font-size:13px}
+.pill{box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+.filtro-chip{min-height:44px;border-width:1.5px;box-shadow:var(--sombra-1);transition:transform .12s,box-shadow .12s}
+.filtro-chip:hover{transform:translateY(-1px);box-shadow:var(--sombra-2)}
+.filtro-chip.activo{background:linear-gradient(180deg,#5A49A8,#45357F);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 10px rgba(54,41,104,.28)}
+.segmento{border-width:1.5px;box-shadow:var(--sombra-1)}
+.segmento button{min-height:40px}
+.segmento button.activo{background:linear-gradient(180deg,#5A49A8,#45357F)}
+.mini-sel{min-height:40px;border-width:1.5px;background:#fff;box-shadow:var(--sombra-1)}
+/* formularios más legibles */
+.campo label{font-size:14px;color:var(--tinta)}
+.campo input,.campo select,.campo textarea{background:#fff;border:1.5px solid #D6CEBB;border-radius:12px;min-height:44px;padding:10px 12px;box-shadow:inset 0 1px 2px rgba(31,26,51,.06);transition:border-color .12s,box-shadow .12s}
+.campo textarea{min-height:80px}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--azul);box-shadow:0 0 0 4px rgba(79,132,203,.22)}
+dialog{border:1px solid #DCD4EE;border-radius:24px;box-shadow:var(--sombra-3)}
+dialog::backdrop{background:rgba(31,26,51,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.d-cab{background:linear-gradient(180deg,#F6F3FD,#fff)}
+.toast{box-shadow:var(--sombra-3);font-weight:700;background:linear-gradient(180deg,#5544A0,#3A2C70)}
+.acceso{background:radial-gradient(900px 500px at 50% 0%,#6352B5 0%,#45357F 50%,#2C2158 100%)}
+.acceso form{border:0;box-shadow:var(--sombra-3),0 0 0 1px rgba(255,255,255,.4)}
+.av-item{border-width:1px;transition:transform .12s,box-shadow .12s}.av-item:hover{transform:translateY(-1px);box-shadow:var(--sombra-2)}
+.chip-stock button,.ti-pos{box-shadow:var(--brillo),0 1px 3px rgba(0,0,0,.15)}
+/* ---- lo importante late (suave, menos de 1 vez por segundo: seguro para todos) ---- */
+@keyframes labki-alerta{0%,100%{box-shadow:var(--sombra-1),0 0 0 0 rgba(194,29,54,0)}50%{box-shadow:var(--sombra-2),0 0 0 6px rgba(194,29,54,.22)}}
+@keyframes labki-ambar{0%,100%{box-shadow:0 3px 0 #D2952A,0 0 0 0 rgba(224,165,38,0)}50%{box-shadow:0 3px 0 #D2952A,0 0 0 7px rgba(224,165,38,.28)}}
+@keyframes labki-destello{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes labki-punto{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.tarjeta-inicio.urgente{border-color:#E9A9B4;background:linear-gradient(180deg,#FFF6F7,#fff);animation:labki-alerta 2.2s ease-in-out infinite}
+.tarjeta-inicio.es-nuevo{animation:labki-alerta 2.2s ease-in-out infinite}
+.ti-fecha.u-tarde em,.ti-fecha.u-hoy em{animation:labki-destello 1.6s ease-in-out infinite}
+.columna .mini.u-tarde{border-left-color:var(--rojo);animation:labki-alerta 2.2s ease-in-out infinite}
+.barra-revisar{background:linear-gradient(180deg,#FFF8E6,#FFF1CC);animation:labki-ambar 2.2s ease-in-out infinite}
+.barra-revisar h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#E0A526;margin-right:8px;vertical-align:middle;animation:labki-punto 1.4s ease-in-out infinite}
+.barra-nuevos,.nuevos{animation:labki-alerta 2.2s ease-in-out infinite}
+.campana .num-av{animation:labki-punto 1.6s ease-in-out infinite;box-shadow:0 0 0 3px rgba(246,229,155,.35)}
+.kpi-btn.k-rojo b{animation:labki-destello 1.8s ease-in-out infinite}
+.aviso:not(:empty){border:1.5px solid #EBB7C0;box-shadow:var(--sombra-1);font-weight:700}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tarjeta-inicio.urgente,.columna .mini.u-tarde{box-shadow:var(--sombra-1),0 0 0 3px rgba(194,29,54,.25)}}
+@media(max-width:640px){.campo input,.campo select,.campo textarea,.mini-sel{font-size:16px}.pestanas{padding-bottom:8px}.btn{min-height:46px}.barra .btn,#btn-nuevo{min-height:40px;padding:0 14px;font-size:15px}.barra-fila{gap:8px;padding-top:8px;padding-bottom:8px}}
+@media(prefers-contrast:more){.btn,.filtro-chip,.mini-sel,.campo input,.campo select,.campo textarea{border-color:var(--indigo)!important}.t-sub,.pill-plazo small{color:var(--tinta)}}
 </style>
 </head>
 <body class="bloqueado">
@@ -858,8 +943,9 @@ function barraRevisar(){var l=revisionesPendientes();if(!l.length)return null;
 
 // ---------- versión del panel y novedades ----------
 // Al publicar cambios: subir VERSION_PANEL, poner lo nuevo arriba en NOVEDADES y copiar la versión en version.json.
-var VERSION_PANEL="2026-12-07.5";
+var VERSION_PANEL="2026-12-07.6";
 var NOVEDADES=[
+ {v:"2026-12-07.6",titulo:"Nuevo aspecto: más claro, con relieve y más fácil de usar",puntos:["Botones más grandes y claros, con relieve, más fáciles de pulsar en el móvil.","Tarjetas, pestañas y formularios con sombras suaves y letra un poco más grande.","Lo importante late suavemente: pedidos retrasados, pedidos nuevos, «Revisad esto» y los avisos de la campana.","Si en el móvil tenéis activado «Reducir movimiento», no se mueve nada."]},
  {v:"2026-12-07.5",titulo:"Arreglo: cada aviso de Vinted va a su pedido",puntos:["Los avisos de Vinted (cancelaciones, envíos, cobros) ahora se unen al pedido por su conversación de Vinted, no por el nombre del artículo. Ya no se cancela ni se cambia un pedido de otra persona que compró lo mismo.","Los mensajes de los compradores (ofertas, preguntas) ya no cambian el estado de ningún pedido.","Si cambias el artículo de un pedido, ya no se queda la foto del artículo anterior."]},
  {v:"2026-12-07.4",titulo:"Arreglo: nada pasa al stock sin preguntar y aviso de cancelaciones dudosas",puntos:["Vinted avisa de las cancelaciones solo con el nombre del artículo. Si dos clientes compraron lo mismo (por ejemplo «Belén navideño»), el panel podía cancelar el pedido equivocado. Ahora, en ese caso, sale arriba «Revisad esto» para que comprobéis en Vinted cuál era.","Si un pedido listo se cancela, el panel pregunta antes de pasar las piezas al stock. Lo que la versión anterior pasó sola al stock sale para confirmarlo o quitarlo."]},
  {v:"2026-12-07.3",titulo:"Información en negrita, stock de pedidos cancelados y avisos de novedades",puntos:["Cada pedido tiene «Información importante» (por ejemplo: «La Virgen de 20 cm»). Sale en negrita en el pedido. Se añade con «+ Añadir información» o al abrir el pedido.","Si un pedido estaba «Listo para enviar» y se cancela, sus piezas pasan solas al stock del producto y os avisa. Cuando entra otro pedido de eso mismo, sale «En stock» con el botón «Usar del stock».","Cada vez que se actualice el panel os saldrá este aviso con lo nuevo."]},
